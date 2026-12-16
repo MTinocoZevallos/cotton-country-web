@@ -8,6 +8,7 @@ import Footer from "@/components/Footer"
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cottoncountry.com.pe"),
+  ...(process.env.VERCEL_ENV === "preview" && { robots: { index: false, follow: false } }),
   title: "Cotton Country | Uniformes Corporativos",
   description:
     "Uniformes corporativos, institucionales e industriales diseñados y producidos en Perú.",
