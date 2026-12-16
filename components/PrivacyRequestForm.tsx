@@ -96,7 +96,7 @@ export default function PrivacyRequestForm() {
         body: JSON.stringify(payload),
       })
 
-      let data: { error?: string; message?: string } = {}
+      let data: { success?: boolean; error?: string; message?: string } | null = {}
 
       try {
         data = await response.json()
@@ -104,15 +104,13 @@ export default function PrivacyRequestForm() {
         data = {}
       }
 
-      if (!response.ok) {
+      if (!response.ok || data?.success !== true) {
         setIsSuccess(false)
-        setFormMessage(data.error ?? "No se pudo enviar la solicitud.")
+        setFormMessage(data?.error ?? "No se pudo enviar la solicitud.")
         return
       }
 
       formRef.current?.reset()
-      setTurnstileToken("")
-      window.turnstile?.reset(widgetIdRef.current ?? undefined)
 
       setIsSuccess(true)
       setFormMessage(
@@ -122,7 +120,11 @@ export default function PrivacyRequestForm() {
       setIsSuccess(false)
       setFormMessage("No se pudo enviar la solicitud. Inténtalo nuevamente.")
     } finally {
+      setTurnstileToken("")
       setIsSubmitting(false)
+      if (widgetIdRef.current !== null) {
+        window.turnstile?.reset(widgetIdRef.current)
+      }
     }
   }
 

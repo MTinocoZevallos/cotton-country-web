@@ -9,9 +9,18 @@ Esta sección prevalece para el estado del código. **Terminado** indica una imp
 ### Git y alcance
 
 - `main`: corrección de ARCO, sitemap y Preview en `d4a302c83b6a2de3b47198e5364fbf7f6c536de3`, sobre la base `b661f0fe94bdf316ee493dc693715e7334c24a50`.
-- `redesign-2027-home`: último commit funcional `1b5b8d0590e886e8800a7a2940cea8a7bd97ece6`, que aplica por cherry-pick la corrección de `main`. El commit documental que registra este estado se consulta con `git log -1 --format=%H -- docs/PROJECT-CONTEXT.md`.
+- `redesign-2027-home`: el commit `1b5b8d0590e886e8800a7a2940cea8a7bd97ece6` aplicó por cherry-pick la corrección de `main` antes del Bloque 1.
 - En la rama de rediseño, `4e0985f7bd807410bc94b61107da954458b001f8` aplica por cherry-pick las fechas de `f801959`; `a1aeb5d2f54c25404dbf080e11bbe55ac54351f5` integra las lecturas complementarias desde `3ca069c`. La base del rediseño fue `52f611e2573cfa20abf3cc0f10b15a4a5dfc40fa`.
-- El trabajo se cerró con commits locales. Las referencias remotas verificadas para esta intervención eran `b661f0f` en `origin/main` y `52f611e` en `origin/redesign-2027-home`.
+- La auditoría anterior al Bloque 1 verificó en GitHub `d4a302c8` en `origin/main` y `f0fa2704` en `origin/redesign-2027-home`.
+
+### Bloque 1 de higiene técnica y SEO
+
+- El Bloque 1 parte de `f0fa27041b1b825233dccc240d69a76d3b0c4716` en `redesign-2027-home`. El commit que incorpora esta sección cierra el bloque. Su SHA se consulta con `git log -1 --format=%H -- docs/PROJECT-CONTEXT.md`.
+- La landing comercial y los catálogos heredados de Pantalones y Scrubs usan el único `main` del layout. La landing dejó de mostrar el marcador literal de código.
+- Derechos ARCO, Privacidad, Términos, Pantalones y Scrubs declaran sus canónicas absolutas. Las 87 URLs del sitemap tienen canónica propia.
+- Contacto y ARCO limpian el token y reinician el widget de Turnstile después de cada intento de envío, también tras una respuesta fallida o un error de red. Los campos se conservan hasta que la API confirma el éxito. Ambos formularios exigen HTTP exitoso y `success: true` antes de confirmar el envío.
+- Se retiraron los cinco SVG de plantilla sin referencias en el código. Las imágenes del catálogo, los casos, el Blog y las variantes del hero siguen disponibles.
+- Validación local del Bloque 1: 53 pruebas correctas y compilación completa de 151 páginas estáticas. Las 87 URLs del sitemap respondieron con HTTP 200 y una sola canónica de producción. Las tres páginas corregidas muestran un único `main`.
 
 ### Validación local de la sincronización
 
@@ -77,7 +86,7 @@ Esta sección prevalece para el estado del código. **Terminado** indica una imp
 - `app/blog/posts.ts` contiene 57 artículos. Las categorías bajo `/blog/categoria/` son `algodon-y-cultura-textil` (7), `industria-y-materiales` (10), `compras-y-logistica` (9), `tallaje-y-dotaciones` (11) y `uniformes-y-aplicaciones` (20).
 - `Article`, `Content`, `BlogCard`, `CategoryNav` y `Pagination` implementan lectura, parseo y render semánticos, tarjetas y navegación. Hay índice, lecturas relacionadas y CTA según el artículo, además de componentes para chats históricos y alta visibilidad. La reconstrucción de los 53 artículos históricos frente al Word versionado está cubierta por las pruebas. El destacado de la biblioteca es `/que-significa-algodon-24-1-30-1`.
 - Las cuatro adiciones son `/que-significa-algodon-24-1-30-1` (54), `/por-que-encogen-las-telas` (55), `/por-que-destinen-los-uniformes` (56) y `/ubicacion-cintas-reflectivas-uniformes` (57). Los tres primeros tienen portadas WebP y el 57 usa un SVG de portada con variante PNG social, dos SVG técnicos interiores y tres tablas. Los cuatro usan `publishedAt: "2026-11-23"` y ocupan los primeros cuatro lugares del archivo. El bloque de lecturas complementarias de `Article` añade ocho enlaces desde cinco artículos históricos a estas publicaciones.
-- `metadataBase` y sitemap apuntan a `https://cottoncountry.com.pe`. `robots.txt` permite `/` para todos los agentes y declara el sitemap. El sitemap genera 87 URLs únicas e incluye Inicio, Nosotros, legales, Blog, sus cinco categorías, los 57 artículos, Uniformes y sus páginas enumeradas, dos sectores y cuatro casos. `/contacto` y `/proveedor-de-uniformes-corporativos` aparecen una vez cada una, sin fecha editorial inventada. El sitemap omite filtros, paginación y alias. Los tres legales, Pantalones heredado y Scrubs carecen de canónica propia declarada en sus páginas.
+- `metadataBase` y sitemap apuntan a `https://cottoncountry.com.pe`. `robots.txt` permite `/` para todos los agentes y declara el sitemap. El sitemap genera 87 URLs únicas e incluye Inicio, Nosotros, legales, Blog, sus cinco categorías, los 57 artículos, Uniformes y sus páginas enumeradas, dos sectores y cuatro casos. `/contacto` y `/proveedor-de-uniformes-corporativos` aparecen una vez cada una, sin fecha editorial inventada. El sitemap omite filtros, paginación y alias. Los tres legales, Pantalones heredado y Scrubs declaran desde el Bloque 1 sus canónicas absolutas en el dominio oficial.
 - El layout define JSON-LD `Organization` y `Article` añade `BlogPosting` con el generador de `lib/blog/`. Inicio, Uniformes, Nosotros, la landing comercial y artículos incorporan metadatos sociales, con diferencias de cobertura por página. El layout raíz aplica `noindex, nofollow` en todas las páginas que lo heredan cuando `VERCEL_ENV=preview`. Producción conserva su política de indexación.
 - Los resultados de despliegue, indexación, CWV de campo y validación normativa externa quedan pendientes de verificación.
 
@@ -151,18 +160,18 @@ Esta sección prevalece para el estado del código. **Terminado** indica una imp
 - Las cifras históricas de 30 y 45 modelos y las familias pendientes corresponden a hitos anteriores. El catálogo actual tiene 46 modelos y nueve filtros poblados. Polos, Chalecos y Sacos tienen páginas e imágenes. El catálogo de Inicio y el catálogo filtrable tienen conjuntos propios.
 - La navegación histórica que mencionaba Contacto como enlace principal precede a la entrada de Nosotros. La página de Uniformes ahora muestra sectores antes de requisitos. Cuatro fichas sectoriales son internas y llaman a `notFound()`; Salud, Seguridad y HORECA sí tienen registros.
 - El Blog tiene portada, categorías, paginación, alias 308 y plantilla editorial con render semántico. La nota de portadas pendientes de `docs/blog-54-57/README.md` precede a los commits que añadieron los tres WebP. Sus resultados históricos no certifican el HEAD actual.
-- El commit `84d1cc2` cerró la comprobación de errores de Resend en Contacto. La corrección sincronizada desde `main` cierra el falso éxito de ARCO. El CTA de Pantalones heredado pierde la ruta de origen al sanearse a `/contacto`. Pantalones y Scrubs conservan un `main` anidado en el del layout.
+- El commit `84d1cc2` cerró la comprobación de errores de Resend en Contacto. La corrección sincronizada desde `main` cierra el falso éxito de ARCO. El CTA de Pantalones heredado pierde la ruta de origen al sanearse a `/contacto`. El Bloque 1 corrigió el `main` anidado en Pantalones, Scrubs y la landing comercial.
 - Mantener los borradores y los sectores internos según sus datos de publicación. La evidencia pendiente incluye las fotos individuales indicadas, el tercer caso Retail y el contenido de los dos casos de Agroindustria. Las validaciones de servicios reales, experiencia visual, accesibilidad de interfaz, rendimiento de campo e indexación requieren comprobación propia.
-- Las decisiones de gobierno y criterios editoriales se conservan en el registro histórico. Los commits de esta intervención son locales. Los cambios de publicación y despliegue requieren autorización expresa.
+- Las decisiones de gobierno y criterios editoriales se conservan en el registro histórico. La publicación de cambios en otras ramas y los despliegues manuales requieren autorización expresa.
 
 ### Inventario de imágenes versionadas
 
-`public/` contiene 177 imágenes y un HTML de verificación. Por carpeta: Blog 63, Casos 15, Clientes 3, Home 2027 9, Prendas 15, Social 1, Uniformes 53 y raíz 18. `app/icon.png` eleva el total a 178 imágenes (69 WebP, 52 PNG, 49 JPG y 8 SVG). Los archivos de capturas en `docs/` sirven como evidencia histórica.
+`public/` contiene 172 imágenes y un HTML de verificación. Por carpeta, Blog tiene 63, Casos 15, Clientes 3, Home 2027 9, Prendas 15, Social 1, Uniformes 53 y la raíz 13. `app/icon.png` eleva el total a 173 imágenes (69 WebP, 52 PNG, 49 JPG y 3 SVG). Los archivos de capturas en `docs/` sirven como evidencia histórica.
 
 Se evaluaron las referencias de los modelos, fotos principales de los cuatro casos y portadas y variantes sociales de los 57 registros del Blog. Las 117 referencias (116 rutas distintas) apuntan a archivos existentes. Los logos y recursos principales de Inicio, la landing y el artículo de alta visibilidad también aparecen en componentes activos. El inventario incluye variantes de archivo, ilustraciones de plantilla y recursos históricos, como los PNG reemplazados por WebP en el Blog y los JPG de Columbia, cuyas dos variantes activas son WebP.
 
 <details>
-<summary>Lista completa de 178 archivos</summary>
+<summary>Lista completa de 173 archivos</summary>
 
 ```text
 app/icon.png
@@ -247,8 +256,6 @@ public/casos/isil/05-harson.webp
 public/clientes/ciplima-logo.png
 public/clientes/decorcenter-logo.png
 public/clientes/zoomlion-logo.png
-public/file.svg
-public/globe.svg
 public/hero-airport-natural.webp
 public/hero-airport-reference.webp
 public/hero-bg.webp
@@ -264,7 +271,6 @@ public/home-2027/saco-moderno-dama.webp
 public/landing-corporativo-hero.jpg
 public/logo-cotton-blanco.png
 public/logo-cotton-country.png
-public/next.svg
 public/og-home.webp
 public/og-image.jpg
 public/og-landing-corporativos.webp
@@ -341,8 +347,6 @@ public/uniformes/sacos-2027/01_saco_princesa_azul_columbia.webp
 public/uniformes/sacos-2027/02_saco_corto_gris_dama.webp
 public/uniformes/sacos-2027/03_saco_slimfit_caballero.webp
 public/uniformes/scrub-dentista.png
-public/vercel.svg
-public/window.svg
 ```
 
 </details>

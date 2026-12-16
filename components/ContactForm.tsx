@@ -101,7 +101,7 @@ export default function ContactForm({ home = false }: { home?: boolean }) {
         body: JSON.stringify(payload),
       })
 
-      let data: { success?: boolean; error?: string; message?: string } = {}
+      let data: { success?: boolean; error?: string; message?: string } | null = {}
 
       try {
         data = await response.json()
@@ -109,15 +109,13 @@ export default function ContactForm({ home = false }: { home?: boolean }) {
         data = {}
       }
 
-      if (!response.ok || data.success !== true) {
+      if (!response.ok || data?.success !== true) {
         setIsSuccess(false)
-        setFormMessage(data.error ?? "No se pudo enviar la solicitud.")
+        setFormMessage(data?.error ?? "No se pudo enviar la solicitud.")
         return
       }
 
       formRef.current?.reset()
-      setTurnstileToken("")
-      window.turnstile?.reset(widgetIdRef.current ?? undefined)
 
       setIsSuccess(true)
       setFormMessage("Solicitud enviada correctamente. Te contactaremos pronto.")
@@ -130,7 +128,11 @@ export default function ContactForm({ home = false }: { home?: boolean }) {
       setIsSuccess(false)
       setFormMessage("No se pudo enviar la solicitud. Inténtalo nuevamente.")
     } finally {
+      setTurnstileToken("")
       setIsSubmitting(false)
+      if (widgetIdRef.current !== null) {
+        window.turnstile?.reset(widgetIdRef.current)
+      }
     }
   }
 

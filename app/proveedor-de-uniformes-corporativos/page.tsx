@@ -37,8 +37,7 @@ export const metadata = {
 
 export default function CorporateUniformsPage() {
   return (
-    <main className="bg-white text-gray-900">
-      ```tsx
+    <div className="bg-white text-gray-900">
 <section className="max-w-6xl mx-auto px-6 pt-24 pb-16 md:pt-28 md:pb-20 grid items-start gap-12 md:grid-cols-2">
   <div className="max-w-xl">
     <p className="mb-4 text-sm font-semibold uppercase tracking-wide text-[#01018B]">
@@ -240,6 +239,6 @@ export default function CorporateUniformsPage() {
       <section id="contacto" className="max-w-6xl mx-auto px-6 py-16">
         <ContactForm />
       </section>
-    </main>
+    </div>
   )
 }

@@ -1,6 +1,11 @@
+import type { Metadata } from "next"
 import { contactHref } from "@/lib/contact-context"
 import Image from "next/image"
 import Link from "next/link"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://cottoncountry.com.pe/uniformes/scrubs" },
+}
 
 const items = [
   {
@@ -12,7 +17,7 @@ const items = [
 
 export default function ScrubsPage() {
   return (
-    <main className="pt-20 bg-white">
+    <div className="pt-20 bg-white">
       <section className="max-w-7xl mx-auto px-6 py-20">
         <div className="mb-10">
           <Link href="/uniformes" className="text-sm text-[#01018B] hover:underline">
@@ -82,6 +87,6 @@ export default function ScrubsPage() {
           </a>
         </div>
       </section>
-    </main>
+    </div>
   )
 }
