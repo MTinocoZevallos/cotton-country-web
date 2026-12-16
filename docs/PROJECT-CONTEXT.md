@@ -1,6 +1,357 @@
 # Cotton Country 2027 — contexto permanente del proyecto
 
-Documento de continuidad del rediseño B2B. Fecha de auditoría: **2026-11-11 (America/Lima)**. Base auditada: `redesign-2027-home`, HEAD `f0f25c90a0a318431f880be2aa06ee9b51790d93`. El registro de alcance y Git está en §13.
+## Estado vigente verificado el 16 de diciembre de 2026
+
+El sitio corporativo B2B de Cotton Country presenta prendas bajo pedido, proyectos sectoriales y contenidos textiles, y recibe requerimientos comerciales. El recorrido implementado va de Inicio a Uniformes, sus familias, sectores y casos, con consultas contextuales. Las páginas legales identifican a SANTELA S.A.C. como titular u operador de Cotton Country. La denominación comercial del objetivo histórico se conserva en el registro anterior como antecedente.
+
+Esta sección prevalece para el estado del código. **Terminado** indica una implementación con contenido y flujo presentes en la revisión de código. **En desarrollo** indica contenido interno pendiente o una comprobación funcional identificada. **Faltante** indica ausencia de una ruta o implementación concreta. La disponibilidad remota, la aprobación comercial y el funcionamiento con servicios reales quedan fuera del alcance verificado.
+
+### Git y alcance
+
+- `main`: corrección de ARCO, sitemap y Preview en `d4a302c83b6a2de3b47198e5364fbf7f6c536de3`, sobre la base `b661f0fe94bdf316ee493dc693715e7334c24a50`.
+- `redesign-2027-home`: último commit funcional `1b5b8d0590e886e8800a7a2940cea8a7bd97ece6`, que aplica por cherry-pick la corrección de `main`. El commit documental que registra este estado se consulta con `git log -1 --format=%H -- docs/PROJECT-CONTEXT.md`.
+- En la rama de rediseño, `4e0985f7bd807410bc94b61107da954458b001f8` aplica por cherry-pick las fechas de `f801959`; `a1aeb5d2f54c25404dbf080e11bbe55ac54351f5` integra las lecturas complementarias desde `3ca069c`. La base del rediseño fue `52f611e2573cfa20abf3cc0f10b15a4a5dfc40fa`.
+- El trabajo se cerró con commits locales. Las referencias remotas verificadas para esta intervención eran `b661f0f` en `origin/main` y `52f611e` en `origin/redesign-2027-home`.
+
+### Validación local de la sincronización
+
+- `npm test` pasó las 52 pruebas en cada rama. `npm run build` generó 151 páginas estáticas en cada rama y completó la comprobación de TypeScript.
+- El XML generado en ambas ramas contiene 87 canónicas únicas. Las páginas comerciales no recibieron `noindex` en el build de producción. En el build adicional de Preview del rediseño se verificó `noindex, nofollow` en seis páginas generadas, incluidas Inicio, Contacto, la landing comercial y un caso sectorial.
+- En el build de producción del rediseño se verificaron las cuatro fechas renderizadas y los ocho enlaces complementarios repartidos en cinco artículos históricos. Los 46 modelos y los casos públicos siguen cubiertos por sus pruebas.
+
+### Arquitectura, dependencias e idioma
+
+- Next.js App Router 16.1.1, React y React DOM 19.2.3. TypeScript `^5` con modo estricto y alias `@/*`; Tailwind CSS y PostCSS `^4`; ESLint `^9` y `eslint-config-next` 16.1.1. Dependencias de ejecución adicionales: Lucide `^0.562.0`, React Icons `^5.5.0` y Resend `^6.12.4`. Los rangos provienen de `package.json`; `package-lock.json` registra las resoluciones. Scripts: `dev`, `build`, `start`, `lint` y `test`; este último ejecuta las pruebas de Node en `tests/`.
+- `app/` contiene páginas, layout, estilos, fuentes, handlers y metadatos. `components/` contiene navegación, Home y formularios, con subdirectorios de Blog y Uniformes. `lib/` contiene datos y utilidades de Uniformes, Blog, contacto y tarjetas sociales. Los contenidos se almacenan en TypeScript y los recursos en `public/` y `app/`. No se identificaron `src/`, Pages Router, CMS ni base de datos en estos flujos.
+- `app/layout.tsx` define `lang="es"`, y las tarjetas que declaran locale usan `es_PE`. Las fechas del Blog usan `es-PE`, con Lima para marcas de tiempo y UTC para fechas de calendario. No hay rutas ni configuración i18n. Las fuentes activas son Manrope, Inter y DM Serif Display locales. El README conserva texto de plantilla sobre Geist y CSS conserva referencias a sus variables.
+- `next.config.ts` admite calidades de imagen 75 y 85, usa `skipTrailingSlashRedirect` y devuelve 127 reglas de redirección, incluida la normalización final. Las cuatro migraciones comerciales permanentes son `/confeccion-de-uniformes` → `/uniformes`, `/sizeset` → `https://sizeset.com/`, `/politica-de-privacidad` → `/privacidad` y `/terminos-y-condiciones` → `/terminos`, con variantes de barra final. El alias documental `el-nino-2026-2027-impacto-industria-textil-peru` (raíz y Blog, con y sin barra) apunta a `/el-fenomeno-del-nino-y-su-impacto-en-la-industria-textil`.
+
+### Mapa de rutas del App Router
+
+| URL | Archivo en `app/` | Estado y comportamiento |
+| --- | --- | --- |
+| `/` | `page.tsx` | **Terminado.** Hero, filosofía, prendas, testimonios y contacto. |
+| `/nosotros` | `nosotros/page.tsx` | **Terminado.** Página editorial con origen, valor del uniforme, enfoque de trabajo y cierre propios. En Header, Footer y sitemap. |
+| `/contacto` | `contacto/page.tsx` | **Terminado en código.** Comparte `ContactForm` con Inicio y recibe contexto comercial. |
+| `/proveedor-de-uniformes-corporativos` | `proveedor-de-uniformes-corporativos/page.tsx` | **Terminado.** Landing comercial con hero y cuatro tarjetas de proyectos propias. |
+| `/privacidad`, `/terminos`, `/derechos-arco` | `privacidad/page.tsx`, `terminos/page.tsx`, `derechos-arco/page.tsx` | **Terminadas en código.** Textos legales y formulario `PrivacyRequestForm` en ARCO. |
+| `/uniformes` | `uniformes/page.tsx` | **Terminado.** Introducción → catálogo plegado de inicio → sectores públicos → requisitos → consulta. Los enlaces a filtros o anclas abren el catálogo. |
+| `/uniformes/blusas`, `/uniformes/camisas`, `/uniformes/casacas`, `/uniformes/chalecos`, `/uniformes/pantalones-caballero`, `/uniformes/pantalones-dama`, `/uniformes/polos`, `/uniformes/sacos` | `uniformes/<familia>/page.tsx` | **Terminadas.** Ocho fichas de familia con modelos, fotos, descripción y CTA. |
+| `/uniformes/pantalones`, `/uniformes/scrubs` | `uniformes/pantalones/page.tsx`, `uniformes/scrubs/page.tsx` | **Terminadas como páginas heredadas.** Cuatro referencias de pantalones y un scrub dental fuera del catálogo central. |
+| `/uniformes/educacion`, `/uniformes/retail` | `uniformes/[sector]/page.tsx` | **Terminadas.** Únicos valores públicos. |
+| `/uniformes/salud`, `/uniformes/agroindustria`, `/uniformes/seguridad`, `/uniformes/horeca` | `uniformes/[sector]/page.tsx` | **En desarrollo.** Tienen datos internos con `public: false`; el render llama a `notFound()`. |
+| `/uniformes/educacion/isil`, `/uniformes/educacion/columbia`, `/uniformes/retail/decor-center`, `/uniformes/retail/avinka` | `uniformes/[sector]/[caseId]/page.tsx` | **Terminadas.** Son los cuatro únicos resultados de `publishedCases`; otros pares devuelven `notFound()`. |
+| `/uniformes/guardapolvos` | Sin página propia | **Faltante como ruta autónoma.** Modelo disponible en `/uniformes?categoria=guardapolvos#guardapolvos-01`. |
+| `/blog` | `blog/page.tsx` | **Terminado.** Destacado, archivo, biblioteca de cinco páginas y recomendaciones. |
+| `/blog/categoria/[category]` | `blog/categoria/[category]/page.tsx` | **Terminadas.** Cinco categorías, enumeradas abajo. La paginación del Blog usa `?pagina=N` con 12 por página; categoría o página inválida llama a `notFound()`. |
+| `/[slug]` | `[slug]/page.tsx` | **Terminado.** 57 artículos canónicos. El parámetro desconocido llama a `notFound()`. |
+| `/blog/[slug]` | `blog/[slug]/page.tsx` | **Terminado.** Alias 308 a la canónica raíz para artículos reconocidos y 404 para desconocidos. |
+| `POST /api/contact` | `api/contact/route.ts` | **Terminado en código.** Valida datos y Turnstile, prepara correo con contexto y comprueba el error de Resend. |
+| `POST /api/privacy-request` | `api/privacy-request/route.ts` | **Terminado en código.** Valida solicitud y Turnstile. Devuelve HTTP 500 con un mensaje genérico cuando Resend devuelve un error o lanza una excepción. |
+| `/robots.txt`, `/sitemap.xml`, `/icon.png` | `robots.ts`, `sitemap.ts`, `icon.png` | **Terminados.** Metadatos y recurso especial de App Router. |
+
+`public/googlec903430840d0ff8c.html` es un archivo público de verificación, al margen de las rutas de `app/`.
+
+### Componentes y contenido por sección
+
+- **Navegación:** `Header` sirve Inicio desde el logo, Uniformes, Nosotros, SizeSet externo, Blog y «Contáctanos» por correo. El menú móvil implementa cierre con Escape y devolución del foco. `Footer` incluye Nosotros, legales, teléfono, correo, redes y mapa desplegable. `ContactLink` registra clic de correo o teléfono. El layout aporta GTM y el destino del enlace de salto.
+- **Inicio:** `HomeExperience` coordina las secciones. `Hero` usa `/home-2027/hero.webp`, con precarga, prioridad alta y calidad 85 en la imagen principal. `ThreeReasons` presenta asesoría, método y cumplimiento. `Basics` agrupa ocho fotografías en dos grupos con dos indicadores. `Testimonials` contiene tres testimonios (Colegio de Ingenieros del Perú, DecorCenter y Zoomlion) y un temporizador de 4 segundos con controles de pausa.
+- **Catálogo:** `lib/garment-models.ts` alimenta las fichas y `lib/uniforms.ts` proyecta los 46 modelos que usa `Catalog`. Las tarjetas enlazan a modelo y consulta contextual. El componente conserva un mensaje de preparación para filtros vacíos; las nueve categorías actuales tienen al menos un modelo.
+- **Casos:** `Projects` lista los casos publicados. ISIL presenta cinco funciones con `CaseRoles`. Columbia muestra dos variantes con y sin saco. Decor Center presenta cuatro conjuntos de invierno/verano con `CaseSeasons`. Avinka Artisan presenta una propuesta individual y al equipo. Columbia, Decor Center y Avinka registran fotografías individuales pendientes. Molino Contreras y Premex constan como borradores sin historia ni fotos. El tercer caso Retail del plan histórico carece de registro. Las tarjetas de la landing comercial son contenido distinto del registro de casos sectoriales.
+- **Formularios:** `ContactForm` exige cinco campos, correo corporativo según la validación implementada y Turnstile. Confirma éxito y dispara `formulario_enviado` tras respuesta HTTP exitosa con `success: true`. `lib/contact-context.ts` deriva contexto de sector, caso y familia por rutas conocidas. `PrivacyRequestForm` usa la API ARCO y comprueba el estado HTTP. Las pruebas de ARCO simulan Turnstile y los tres resultados de Resend: aceptación (200), error devuelto (500) y excepción (500). La entrega real queda pendiente de comprobación.
+
+| Familia | Modelos | Archivos activos |
+| --- | ---: | --- |
+| Camisas | 5 | `public/uniformes/camisas-2027/`, variante Safari individual |
+| Blusas | 7 | `public/uniformes/blusas-2027/`, variante Safari individual |
+| Pantalones de dama | 6 | `public/uniformes/pantalones-dama-2027/` |
+| Pantalones de caballero | 6 | `public/uniformes/pantalones-caballero-2027/` |
+| Casacas | 7 | `public/prendas/casaca-*.webp`, incluida la industrial de drill |
+| Polos | 4 | `public/uniformes/polos-2027/` |
+| Chalecos | 7 | `public/uniformes/chalecos-2027/` |
+| Sacos | 3 | `public/uniformes/sacos-2027/` |
+| Guardapolvos | 1 | `public/prendas/guardapolvo-cotton-country.webp` |
+
+### Blog y SEO
+
+- `app/blog/posts.ts` contiene 57 artículos. Las categorías bajo `/blog/categoria/` son `algodon-y-cultura-textil` (7), `industria-y-materiales` (10), `compras-y-logistica` (9), `tallaje-y-dotaciones` (11) y `uniformes-y-aplicaciones` (20).
+- `Article`, `Content`, `BlogCard`, `CategoryNav` y `Pagination` implementan lectura, parseo y render semánticos, tarjetas y navegación. Hay índice, lecturas relacionadas y CTA según el artículo, además de componentes para chats históricos y alta visibilidad. La reconstrucción de los 53 artículos históricos frente al Word versionado está cubierta por las pruebas. El destacado de la biblioteca es `/que-significa-algodon-24-1-30-1`.
+- Las cuatro adiciones son `/que-significa-algodon-24-1-30-1` (54), `/por-que-encogen-las-telas` (55), `/por-que-destinen-los-uniformes` (56) y `/ubicacion-cintas-reflectivas-uniformes` (57). Los tres primeros tienen portadas WebP y el 57 usa un SVG de portada con variante PNG social, dos SVG técnicos interiores y tres tablas. Los cuatro usan `publishedAt: "2026-11-23"` y ocupan los primeros cuatro lugares del archivo. El bloque de lecturas complementarias de `Article` añade ocho enlaces desde cinco artículos históricos a estas publicaciones.
+- `metadataBase` y sitemap apuntan a `https://cottoncountry.com.pe`. `robots.txt` permite `/` para todos los agentes y declara el sitemap. El sitemap genera 87 URLs únicas e incluye Inicio, Nosotros, legales, Blog, sus cinco categorías, los 57 artículos, Uniformes y sus páginas enumeradas, dos sectores y cuatro casos. `/contacto` y `/proveedor-de-uniformes-corporativos` aparecen una vez cada una, sin fecha editorial inventada. El sitemap omite filtros, paginación y alias. Los tres legales, Pantalones heredado y Scrubs carecen de canónica propia declarada en sus páginas.
+- El layout define JSON-LD `Organization` y `Article` añade `BlogPosting` con el generador de `lib/blog/`. Inicio, Uniformes, Nosotros, la landing comercial y artículos incorporan metadatos sociales, con diferencias de cobertura por página. El layout raíz aplica `noindex, nofollow` en todas las páginas que lo heredan cuando `VERCEL_ENV=preview`. Producción conserva su política de indexación.
+- Los resultados de despliegue, indexación, CWV de campo y validación normativa externa quedan pendientes de verificación.
+
+<details>
+<summary>Las 57 canónicas de artículos</summary>
+
+```text
+/el-algodon-se-caso-con-el-poliester-en-oxford
+/dime-que-uniforme-usas-y-te-dire-cuanto-te-quieren
+/es-mejor-elegir-a-un-proveedor-de-uniformes-con-taller-o-sin-taller
+/5-tipos-de-tejidos-inteligentes
+/estafas-textiles-no-seas-victima-de-la-falta-de-informacion
+/mascarillas-y-covid-19
+/materiales-textiles-inteligentes-segun-el-tipo-de-uniformes
+/por-que-comprar-uniformes-de-trabajo-para-mis-empleados
+/uniformes-de-chef-que-tela-elegir
+/que-caracteristicas-deben-tener-los-uniformes-de-seguridad-industrial
+/el-uniforme-de-farmacia
+/por-que-usar-mascarillas-reutilizables-lavables
+/cuales-son-las-caracteristicas-que-deben-tener-las-mascarillas-de-tela
+/venta-de-mascarillas-en-lima-como-saber-que-mi-mascarilla-me-protege
+/escudos-faciales-o-mascarillas-de-tela-cual-es-mas-efectivo
+/como-cuidar-tu-mascarilla-de-tela-certificada
+/mascarillas-y-covid-19-segunda-ola
+/empaques-sostenibles-y-bioseguridad-en-el-transporte-de-prendas
+/ntp-aplicada-en-mascarillas-reutilizables
+/procesos-de-confeccion-seguros
+/delivery-aliado-de-la-industria-textil-confecciones
+/que-talla-eres-en-peru
+/el-problema-de-las-tallas
+/ntp-para-la-designacion-de-tallas
+/la-talla-peruana
+/medalla-de-oro-en-uniformes
+/los-uniformes-un-problema-olimpico
+/disenador-a-sus-disenos
+/3-consejos-para-compradores-de-textiles-b2b
+/el-futuro-de-la-industria-textil-y-de-confecciones
+/logistica-y-abastecimiento-textil-2022
+/que-significa-tallas-completas-en-ropa
+/guia-de-tallas-online
+/una-breve-historia-del-algodon
+/el-ano-del-algodon-2022
+/tallas-completas-en-peru
+/las-tallas-completas-segun-una-ia
+/como-elegir-el-uniforme-perfecto-para-tu-negocio-segun-chatgpt
+/una-ia-nos-da-tablas-de-medida-para-el-mercado-peruano
+/uniformes-de-guerra
+/un-tejido-llamado-gaza
+/perumin-2023
+/como-elegir-la-prenda-de-invierno-ideal-segun-tu-rubro-empresarial
+/compras-comerciales-vs-compras-industriales-por-que-fabricar-uniformes-a-pedido-es-la-mejor-opcion
+/novedades-en-el-mercado-de-uniformes-para-el-2025-tendencias-que-no-puedes-perderte
+/uniformes-a-medida-o-por-tallas-descubre-la-opcion-mas-practica-y-conveniente
+/mujeres-que-tejen-el-mundo-con-su-fuerza-y-pasion
+/como-definir-un-proyecto-de-uniformes-corporativos
+/por-que-las-empresas-tienen-problemas-con-las-tallas
+/de-que-depende-el-tiempo-de-entrega-de-uniformes
+/dia-mundial-del-algodon-2026
+/el-fenomeno-del-nino-y-su-impacto-en-la-industria-textil
+/sector-textil-peruano-emergencia-productividad-2026
+/que-significa-algodon-24-1-30-1
+/por-que-encogen-las-telas
+/por-que-destinen-los-uniformes
+/ubicacion-cintas-reflectivas-uniformes
+```
+
+</details>
+
+### Discrepancias y pendientes vigentes
+
+- Las cifras históricas de 30 y 45 modelos y las familias pendientes corresponden a hitos anteriores. El catálogo actual tiene 46 modelos y nueve filtros poblados. Polos, Chalecos y Sacos tienen páginas e imágenes. El catálogo de Inicio y el catálogo filtrable tienen conjuntos propios.
+- La navegación histórica que mencionaba Contacto como enlace principal precede a la entrada de Nosotros. La página de Uniformes ahora muestra sectores antes de requisitos. Cuatro fichas sectoriales son internas y llaman a `notFound()`; Salud, Seguridad y HORECA sí tienen registros.
+- El Blog tiene portada, categorías, paginación, alias 308 y plantilla editorial con render semántico. La nota de portadas pendientes de `docs/blog-54-57/README.md` precede a los commits que añadieron los tres WebP. Sus resultados históricos no certifican el HEAD actual.
+- El commit `84d1cc2` cerró la comprobación de errores de Resend en Contacto. La corrección sincronizada desde `main` cierra el falso éxito de ARCO. El CTA de Pantalones heredado pierde la ruta de origen al sanearse a `/contacto`. Pantalones y Scrubs conservan un `main` anidado en el del layout.
+- Mantener los borradores y los sectores internos según sus datos de publicación. La evidencia pendiente incluye las fotos individuales indicadas, el tercer caso Retail y el contenido de los dos casos de Agroindustria. Las validaciones de servicios reales, experiencia visual, accesibilidad de interfaz, rendimiento de campo e indexación requieren comprobación propia.
+- Las decisiones de gobierno y criterios editoriales se conservan en el registro histórico. Los commits de esta intervención son locales. Los cambios de publicación y despliegue requieren autorización expresa.
+
+### Inventario de imágenes versionadas
+
+`public/` contiene 177 imágenes y un HTML de verificación. Por carpeta: Blog 63, Casos 15, Clientes 3, Home 2027 9, Prendas 15, Social 1, Uniformes 53 y raíz 18. `app/icon.png` eleva el total a 178 imágenes (69 WebP, 52 PNG, 49 JPG y 8 SVG). Los archivos de capturas en `docs/` sirven como evidencia histórica.
+
+Se evaluaron las referencias de los modelos, fotos principales de los cuatro casos y portadas y variantes sociales de los 57 registros del Blog. Las 117 referencias (116 rutas distintas) apuntan a archivos existentes. Los logos y recursos principales de Inicio, la landing y el artículo de alta visibilidad también aparecen en componentes activos. El inventario incluye variantes de archivo, ilustraciones de plantilla y recursos históricos, como los PNG reemplazados por WebP en el Blog y los JPG de Columbia, cuyas dos variantes activas son WebP.
+
+<details>
+<summary>Lista completa de 178 archivos</summary>
+
+```text
+app/icon.png
+public/blog/3-consejos-para-compradores-de-textiles-b2b.jpg
+public/blog/5-tipos-de-tejidos-inteligentes.jpg
+public/blog/alta-visibilidad/clases-iso.svg
+public/blog/alta-visibilidad/prendas-vistas.png
+public/blog/alta-visibilidad/prendas-vistas.svg
+public/blog/alta-visibilidad/tipos-ansi.svg
+public/blog/como-cuidar-tu-mascarilla-de-tela-certificada.jpg
+public/blog/como-definir-un-proyecto-de-uniformes-corporativos.png
+public/blog/como-definir-un-proyecto-de-uniformes-corporativos.webp
+public/blog/como-elegir-el-uniforme-perfecto-para-tu-negocio-segun-chatgpt.jpg
+public/blog/como-elegir-la-prenda-de-invierno-ideal-segun-tu-rubro-empresarial.jpg
+public/blog/compras-comerciales-vs-compras-industriales-por-que-fabricar-uniformes-a-pedido-es-la-mejor-opcion.jpg
+public/blog/cuales-son-las-caracteristicas-que-deben-tener-las-mascarillas-de-tela.jpg
+public/blog/de-que-depende-el-tiempo-de-entrega-de-uniformes.png
+public/blog/de-que-depende-el-tiempo-de-entrega-de-uniformes.webp
+public/blog/delivery-aliado-de-la-industria-textil-confecciones.jpg
+public/blog/dia-mundial-del-algodon-2026.webp
+public/blog/dime-que-uniforme-usas-y-te-dire-cuanto-te-quieren.jpg
+public/blog/disenador-a-sus-disenos.jpg
+public/blog/el-algodon-se-caso-con-el-poliester-en-oxford.jpg
+public/blog/el-ano-del-algodon-2022.jpg
+public/blog/el-fenomeno-del-nino-y-su-impacto-en-la-industria-textil.webp
+public/blog/el-futuro-de-la-industria-textil-y-de-confecciones.jpg
+public/blog/el-problema-de-las-tallas.jpg
+public/blog/el-uniforme-de-farmacia.jpg
+public/blog/empaques-sostenibles-y-bioseguridad-en-el-transporte-de-prendas.jpg
+public/blog/es-mejor-elegir-a-un-proveedor-de-uniformes-con-taller-o-sin-taller.jpg
+public/blog/escudos-faciales-o-mascarillas-de-tela-cual-es-mas-efectivo.jpg
+public/blog/estafas-textiles-no-seas-victima-de-la-falta-de-informacion.jpg
+public/blog/guia-de-tallas-online.jpg
+public/blog/la-talla-peruana.jpg
+public/blog/las-tallas-completas-segun-una-ia.jpg
+public/blog/logistica-y-abastecimiento-textil-2022.png
+public/blog/los-uniformes-un-problema-olimpico.jpg
+public/blog/mascarillas-y-covid-19-segunda-ola.jpg
+public/blog/mascarillas-y-covid-19.jpg
+public/blog/materiales-textiles-inteligentes-segun-el-tipo-de-uniformes.jpg
+public/blog/medalla-de-oro-en-uniformes.jpg
+public/blog/mujeres-que-tejen-el-mundo-con-su-fuerza-y-pasion.jpg
+public/blog/novedades-en-el-mercado-de-uniformes-para-el-2025-tendencias-que-no-puedes-perderte.jpg
+public/blog/ntp-aplicada-en-mascarillas-reutilizables.jpg
+public/blog/ntp-para-la-designacion-de-tallas.jpg
+public/blog/perumin-2023.webp
+public/blog/por-que-comprar-uniformes-de-trabajo-para-mis-empleados.jpg
+public/blog/por-que-destinen-los-uniformes.webp
+public/blog/por-que-encogen-las-telas.webp
+public/blog/por-que-las-empresas-tienen-problemas-con-las-tallas.png
+public/blog/por-que-las-empresas-tienen-problemas-con-las-tallas.webp
+public/blog/por-que-usar-mascarillas-reutilizables-lavables.jpg
+public/blog/procesos-de-confeccion-seguros.jpg
+public/blog/que-caracteristicas-deben-tener-los-uniformes-de-seguridad-industrial.jpg
+public/blog/que-significa-algodon-24-1-30-1.webp
+public/blog/que-significa-tallas-completas-en-ropa.jpg
+public/blog/que-talla-eres-en-peru.jpg
+public/blog/sector-textil-peruano-emergencia-productividad-2026.webp
+public/blog/tallas-completas-en-peru.jpg
+public/blog/un-tejido-llamado-gaza.webp
+public/blog/una-breve-historia-del-algodon.jpg
+public/blog/una-ia-nos-da-tablas-de-medida-para-el-mercado-peruano.jpg
+public/blog/uniformes-a-medida-o-por-tallas-descubre-la-opcion-mas-practica-y-conveniente.jpg
+public/blog/uniformes-de-chef-que-tela-elegir.jpg
+public/blog/uniformes-de-guerra.webp
+public/blog/venta-de-mascarillas-en-lima-como-saber-que-mi-mascarilla-me-protege.jpg
+public/casos/avinka/equipo-artisan.jpg
+public/casos/avinka/uniforme-artisan.jpg
+public/casos/columbia/con-saco.jpg
+public/casos/columbia/con-saco.webp
+public/casos/columbia/sin-saco.jpg
+public/casos/columbia/sin-saco.webp
+public/casos/decor-center/invierno-caballero.webp
+public/casos/decor-center/invierno-dama.webp
+public/casos/decor-center/verano-caballero.webp
+public/casos/decor-center/verano-dama.webp
+public/casos/isil/01-supervisoras.webp
+public/casos/isil/02-asesores.webp
+public/casos/isil/03-recursos-tecnologicos.webp
+public/casos/isil/04-prospeccion.webp
+public/casos/isil/05-harson.webp
+public/clientes/ciplima-logo.png
+public/clientes/decorcenter-logo.png
+public/clientes/zoomlion-logo.png
+public/file.svg
+public/globe.svg
+public/hero-airport-natural.webp
+public/hero-airport-reference.webp
+public/hero-bg.webp
+public/home-2027/blusas.webp
+public/home-2027/camisas.webp
+public/home-2027/casaca-acolchada-azul.webp
+public/home-2027/casaca-softshell-azul.webp
+public/home-2027/hero.webp
+public/home-2027/pantalon-hombre.webp
+public/home-2027/pantalon-mujer.webp
+public/home-2027/polos.webp
+public/home-2027/saco-moderno-dama.webp
+public/landing-corporativo-hero.jpg
+public/logo-cotton-blanco.png
+public/logo-cotton-country.png
+public/next.svg
+public/og-home.webp
+public/og-image.jpg
+public/og-landing-corporativos.webp
+public/prendas/blusa-cp.png
+public/prendas/camisa-ca.png
+public/prendas/casaca-acolchada-electrodunas.webp
+public/prendas/casaca-doble-desmontable-zoomlion-2027.webp
+public/prendas/casaca-doble-desmontable-zoomlion.webp
+public/prendas/casaca-drill-industrial-2027.webp
+public/prendas/casaca-impermeable-rija-ineco.webp
+public/prendas/casaca-saco-impermeable-cip.webp
+public/prendas/casaca-softshell-minera-bateas.webp
+public/prendas/casaca-sport-elegante-glencore-2027.webp
+public/prendas/casaca-sport-elegante-glencore.webp
+public/prendas/chaleco-azul-cotton-country.webp
+public/prendas/guardapolvo-cotton-country.webp
+public/prendas/pantalon-dama.png
+public/prendas/polobox-hombre.png
+public/proyecto-avinka.png
+public/proyecto-florerias-unidas.png
+public/proyecto-liqui-moly.png
+public/proyecto-vilaseca.png
+public/social/cotton-country.png
+public/uniformes/blusa-corte-inglés.png
+public/uniformes/blusa-corte-pinzas.png
+public/uniformes/blusa-corte-princesa.png
+public/uniformes/blusas-2027/01_blusa_pinzas_contraste.png
+public/uniformes/blusas-2027/02_blusa_corte_princesa.png
+public/uniformes/blusas-2027/03_blusa_corte_ingles.png
+public/uniformes/blusas-2027/04_blusa_safari-individual.webp
+public/uniformes/blusas-2027/04_blusa_safari.png
+public/uniformes/blusas-2027/05_blusa_pinzas_escote_v.png
+public/uniformes/blusas-2027/06_blusa_vestir_manga_corta.png
+public/uniformes/blusas-2027/07_blusa_cuello_neru.png
+public/uniformes/camisa-cuello-americano.png
+public/uniformes/camisa-cuello-italiano.png
+public/uniformes/camisa-cuello-neru.png
+public/uniformes/camisas-2027/01_camisa_vestir_italiano.webp
+public/uniformes/camisas-2027/02_camisa_oxford_blanca.webp
+public/uniformes/camisas-2027/03_camisa_oxford_azul.webp
+public/uniformes/camisas-2027/04_camisa_tipo_columbia.webp
+public/uniformes/camisas-2027/05_camisa_safari_blanca-individual.webp
+public/uniformes/camisas-2027/05_camisa_safari_blanca.webp
+public/uniformes/chalecos-2027/01_chaleco_acolchado_caballero.webp
+public/uniformes/chalecos-2027/02_chaleco_acolchado_dama.webp
+public/uniformes/chalecos-2027/03_chaleco_pano_caballero.webp
+public/uniformes/chalecos-2027/04_chaleco_pano_dama.webp
+public/uniformes/chalecos-2027/05_chaleco_reflectivo_basico.webp
+public/uniformes/chalecos-2027/06_chaleco_impermeable.webp
+public/uniformes/chalecos-2027/07_chaleco_multibolsillos.webp
+public/uniformes/pantalon-corte-chino-caballero.png
+public/uniformes/pantalon-corte-chino-dama.png
+public/uniformes/pantalon-corte-jean-caballero.png
+public/uniformes/pantalon-corte-jean-dama.png
+public/uniformes/pantalones-caballero-2027/01_pantalon_chino_drill.png
+public/uniformes/pantalones-caballero-2027/02_pantalon_drill_jean_cut.png
+public/uniformes/pantalones-caballero-2027/03_pantalon_vestir_lanilla.png
+public/uniformes/pantalones-caballero-2027/04_pantalon_cargo_drill.png
+public/uniformes/pantalones-caballero-2027/05_pantalon_cargo_reflectivo.png
+public/uniformes/pantalones-caballero-2027/06_pantalon_cargo_reforzado.png
+public/uniformes/pantalones-dama-2027/01_pantalon_vestir_pretina_elasticada.png
+public/uniformes/pantalones-dama-2027/02_pantalon_tiro_alto_sin_pretina.png
+public/uniformes/pantalones-dama-2027/03_pantalon_vestir_pretina_ancha.png
+public/uniformes/pantalones-dama-2027/04_pantalon_vestir_vena_central.png
+public/uniformes/pantalones-dama-2027/05_pantalon_vestir_basta_doblada.png
+public/uniformes/pantalones-dama-2027/06_pantalon_drill_dama.png
+public/uniformes/polo-box-caballero.png
+public/uniformes/polo-box-dama.png
+public/uniformes/polos-2027/01_polo_box_dama.webp
+public/uniformes/polos-2027/02_polo_box_caballero.webp
+public/uniformes/polos-2027/03_tshirt_cuello_v_dama.webp
+public/uniformes/polos-2027/04_tshirt_manga_larga_caballero.webp
+public/uniformes/sacos-2027/01_saco_princesa_azul_columbia.webp
+public/uniformes/sacos-2027/02_saco_corto_gris_dama.webp
+public/uniformes/sacos-2027/03_saco_slimfit_caballero.webp
+public/uniformes/scrub-dentista.png
+public/vercel.svg
+public/window.svg
+```
+
+</details>
+
+## Registro histórico de auditorías e hitos
+
+Las secciones siguientes conservan las observaciones, decisiones y pruebas de sus fechas originales. Las cifras y limitaciones de esos hitos se leen con su SHA y no sustituyen el estado vigente de arriba.
+
+Registro de la auditoría original del rediseño B2B. Fecha: **2026-11-11 (America/Lima)**. Base auditada: `redesign-2027-home`, HEAD `f0f25c90a0a318431f880be2aa06ee9b51790d93`. El registro de alcance y Git está en §13.
 
 **Actualización de continuidad:** el hito de §16 parte del estado aprobado `be071dd1a01fcf87f3e061040e820f64512c614d` y sustituye el estado anterior del catálogo y su recorrido. Los informes históricos y el registro de la auditoría original se conservan como tales; no constituyen aprobación visual del nuevo hito.
 
@@ -211,7 +562,7 @@ Fuentes revisadas: `package.json`, lockfile, configuración Next/TypeScript/ESLi
 
 Esta es una auditoría de código y documentación: **no** se instalaron dependencias, ejecutaron build/TypeScript/lint, alteraron tests, enviaron formularios ni realizaron despliegues. Las pruebas locales de los hitos previos del chat no se presentan como una nueva validación integral. En esos hitos se obtuvo el enlace de Preview de checks de GitHub, pero el acceso directo a Vercel quedó bloqueado por red; **PENDIENTE DE VALIDACIÓN** su contenido y versión remotos actuales. No certificar disponibilidad, configuración de Vercel ni estado de producción a partir de ese enlace.
 
-Control documental de cierre: comprobar las quince secciones, correspondencia con las fuentes, ausencia de información privada, `git diff --check` y alcance exclusivo del archivo mediante diff/status; después, un solo commit y push únicamente a `redesign-2027-home`, según autorización. No abrir PR ni hacer merge. La salida de Git del cierre es evidencia del commit/push; este registro describe la base auditada.
+El cierre original contemplaba un commit y push documental con la autorización de aquel hito. El registro describe la base de código anterior a ese cierre.
 
 ## 14. Próximo trabajo
 
