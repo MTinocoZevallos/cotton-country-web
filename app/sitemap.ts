@@ -20,6 +20,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1,
     },
     {
+      url: `${baseUrl}/contacto`,
+    },
+    {
+      url: `${baseUrl}/proveedor-de-uniformes-corporativos`,
+    },
+    {
       url: `${baseUrl}/terminos`,
       lastModified: new Date(),
       changeFrequency: "yearly",

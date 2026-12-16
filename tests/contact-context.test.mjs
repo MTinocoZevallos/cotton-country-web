@@ -42,10 +42,10 @@ function fixture({ resendError = null, resendException = null } = {}) {
     vm.runInContext(`(function(require,module,exports){${source}\n})`, context, { filename: file })(localRequire, compiledModule, compiledModule.exports)
     return compiledModule.exports
   }
-  return { data: load(path.join(root, 'lib/uniforms.ts')), models: load(path.join(root, 'lib/garment-models.ts')).garmentModels, helpers: load(path.join(root, 'lib/contact-context.ts')), POST: load(path.join(root, 'app/api/contact/route.ts')).POST, sent, verified, logged, failCaptcha: () => { captchaSuccess = false } }
+  return { data: load(path.join(root, 'lib/uniforms.ts')), models: load(path.join(root, 'lib/garment-models.ts')).garmentModels, helpers: load(path.join(root, 'lib/contact-context.ts')), POST: load(path.join(root, 'app/api/contact/route.ts')).POST, privacyPOST: load(path.join(root, 'app/api/privacy-request/route.ts')).POST, sent, verified, logged, failCaptcha: () => { captchaSuccess = false } }
 }
 const valid = { name: 'Prueba', phone: '999999999', email: 'test@example.org', ruc: '20123456789', message: 'Prueba local', turnstileToken: 'local-token' }
-const request = body => new Request('http://localhost/api/contact', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
+const request = (body, endpoint = 'contact') => new Request(`http://localhost/api/${endpoint}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
 test('the catalog contains exactly 46 distinct approved models and no legacy photographs', () => {
   const { data, models } = fixture()
@@ -192,6 +192,40 @@ test('a thrown Resend exception returns HTTP 500 without confirming success', as
   assert.equal(f.logged.length, 1)
   assert.equal(f.logged[0][0], failure)
 })
+
+const validPrivacyRequest = {
+  name: 'Prueba ARCO',
+  email: 'test@example.org',
+  company: 'Empresa de prueba',
+  requestType: 'access',
+  message: 'Solicito acceso a mis datos.',
+  turnstileToken: 'local-token',
+}
+
+test('privacy API confirms success after the simulated provider accepts the ARCO request', async () => {
+  const f = fixture()
+  const response = await f.privacyPOST(request(validPrivacyRequest, 'privacy-request'))
+  assert.equal(response.status, 200)
+  assert.deepEqual(await response.json(), { success: true, message: 'Tu solicitud fue enviada correctamente.' })
+  assert.equal(f.sent.length, 1)
+  assert.equal(f.verified.length, 1)
+  assert.equal(f.sent[0].replyTo, validPrivacyRequest.email)
+  assert.equal(f.sent[0].subject, 'Solicitud de privacidad - Acceso a mis datos')
+})
+
+for (const [scenario, options] of [
+  ['returns an error', { resendError: { message: 'Private provider detail' } }],
+  ['throws an exception', { resendException: new Error('Simulated provider exception') }],
+]) {
+  test(`privacy API returns HTTP 500 when Resend ${scenario}`, async () => {
+    const f = fixture(options)
+    const response = await f.privacyPOST(request(validPrivacyRequest, 'privacy-request'))
+    assert.equal(response.status, 500)
+    assert.deepEqual(await response.json(), { error: 'No se pudo enviar la solicitud. Inténtalo nuevamente.' })
+    assert.equal(f.sent.length, 1)
+    assert.equal(f.verified.length, 1)
+  })
+}
 
 // Run the real component's submit handler and rerender its message using isolated
 // hook/DOM doubles. Neither the provider, CAPTCHA nor analytics can access a network.

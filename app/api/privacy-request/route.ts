@@ -80,7 +80,7 @@ export async function POST(request: Request) {
 
     const requestLabel = requestTypeLabels[requestType]
 
-    await resend.emails.send({
+    const { error } = await resend.emails.send({
       from: "Cotton Country <web@cottoncountry.com.pe>",
       to: ["info@cottoncountry.com.pe"],
       replyTo: email,
@@ -104,6 +104,13 @@ Detalle:
 ${message || "Sin detalle adicional"}
       `,
     })
+
+    if (error) {
+      return NextResponse.json(
+        { error: "No se pudo enviar la solicitud. Inténtalo nuevamente." },
+        { status: 500 }
+      )
+    }
 
     return NextResponse.json({
       success: true,
