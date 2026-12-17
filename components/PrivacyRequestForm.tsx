@@ -1,6 +1,6 @@
 "use client"
 
-import Script from "next/script"
+import TurnstileScript from "./TurnstileScript"
 import { useRef, useState } from "react"
 
 declare global {
@@ -130,12 +130,6 @@ export default function PrivacyRequestForm() {
 
   return (
     <>
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        strategy="afterInteractive"
-        onReady={renderTurnstile}
-      />
-
       <form
         ref={formRef}
         onSubmit={handleSubmit}
@@ -232,17 +226,20 @@ export default function PrivacyRequestForm() {
         </div>
 
         <div>
+          <TurnstileScript onReady={renderTurnstile} />
           <div ref={turnstileRef} />
         </div>
 
         {formMessage && (
-          <p
-            className={
-              isSuccess ? "text-sm text-green-700" : "text-sm text-red-700"
-            }
-          >
-            {formMessage}
-          </p>
+          <div data-nosnippet>
+            <p
+              className={
+                isSuccess ? "text-sm text-green-700" : "text-sm text-red-700"
+              }
+            >
+              {formMessage}
+            </p>
+          </div>
         )}
 
         <button

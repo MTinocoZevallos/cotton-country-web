@@ -42,7 +42,7 @@ test('social cards use one public absolute image with honest dimensions and reta
     assert.equal(meta.twitter.images[0].url,image.url)
     assert.equal(meta.twitter.card,'summary_large_image')
     assert.equal(meta.openGraph.type,'article')
-    assert.equal(meta.openGraph.url,'https://cottoncountry.com.pe/'+post.slug)
+    assert.equal(meta.openGraph.url,'https://cottoncountry.com.pe'+blog.postPath(post))
     assert.equal(meta.openGraph.title,post.seoTitle??post.title)
     if(blog.getPostImage(post.slug).visible===false)assert.equal(url.pathname,'/social/cotton-country.png')
   }
@@ -76,7 +76,7 @@ test('unsafe schemes and raw HTML cannot execute while valid emphasis, headings,
   assert.equal(content.parseContent('## Repetido\n## Repetido')[1].id,'repetido-2')
 })
 test('article schema agrees with canonical URLs and never fabricates publication dates or personal authors',()=>{
-  for(const post of blog.posts){const graph=blog.postStructuredData(post)['@graph'];const article=graph.find(x=>x['@type']==='BlogPosting');assert.equal(article.url,'https://cottoncountry.com.pe/'+post.slug);assert.equal(article.mainEntityOfPage['@id'],article.url);assert.equal(article.datePublished,post.publishedAt);assert.equal(article.author,undefined);assert.equal(article.dateModified,post.updatedAt);assert.equal(graph[1].itemListElement.at(-1).item,article.url)}
+  for(const post of blog.posts){const graph=blog.postStructuredData(post)['@graph'];const article=graph.find(x=>x['@type']==='BlogPosting');assert.equal(article.url,'https://cottoncountry.com.pe'+blog.postPath(post));assert.equal(article.mainEntityOfPage['@id'],article.url);assert.equal(article.datePublished,post.publishedAt);assert.equal(article.author,undefined);assert.equal(article.dateModified,post.updatedAt);assert.equal(graph[1].itemListElement.at(-1).item,article.url)}
   assert(!blog.serializeStructuredData({text:'</script><script>alert(1)</script>'}).includes('<'))
 })
 test('only identified aliases normalize; relative paths, queries and fragments remain usable',()=>{
@@ -120,7 +120,7 @@ test('all 53 original slugs and canonical paths survive and receive the exact ow
 test('metadata is unique and faithful to source excerpts; contextual and related article targets exist',()=>{
   assert.equal(new Set(blog.posts.map(p=>blog.postMetadata(p).title)).size,blog.posts.length)
   assert.equal(new Set(blog.posts.map(p=>blog.descriptionForPost(p))).size,blog.posts.length)
-  const slugs=new Set(blog.posts.map(p=>'/'+p.slug))
+  const slugs=new Set(blog.posts.map(blog.postPath))
   function links(nodes){return nodes.flatMap(n=>n.type==='link'?[n.href,...links(n.children)]:'children' in n?links(n.children):[])}
   for(const post of blog.posts){const meta=blog.postMetadata(post);assert(meta.description.length>0&&meta.description.length<=175)
     const found=content.parseContent(post.content).flatMap(b=>'children' in b?links(b.children):b.type==='list'?b.items.flatMap(links):[])
@@ -137,7 +137,7 @@ test('original dates drive listings, featured and category order; same-date ties
 })
 test('sitemap includes all final canonical article URLs once with honest publication/revision dates',()=>{
   const map=load(path.join(root,'app/sitemap.ts')).default()
-  for(const post of blog.posts){const rows=map.filter(item=>item.url==='https://cottoncountry.com.pe/'+post.slug);assert.equal(rows.length,1);assert.equal(rows[0].lastModified,post.updatedAt??post.publishedAt)}
+  for(const post of blog.posts){const rows=map.filter(item=>item.url==='https://cottoncountry.com.pe'+blog.postPath(post));assert.equal(rows.length,1);assert.equal(rows[0].lastModified,post.updatedAt??post.publishedAt)}
 })
 test('the approved Guardapolvo photo is visible and the cotton photograph is not duplicated in the body',()=>{
   const post=blog.posts.find(p=>p.slug==='el-uniforme-de-farmacia'),image=blog.getPostImage(post.slug)
@@ -177,11 +177,11 @@ test('the single Word alias and all existing blog aliases redirect directly with
   assert.equal(paths.normalizeBlogHref('/'+alias),target);assert.equal(paths.normalizeBlogHref('/blog/'+alias+'/'),target)
   const rules=await load(path.join(root,'next.config.ts')).default.redirects()
   assert.equal(rules.length,119+(blog.posts.length-originalPosts.length)*2);assert.equal(new Set(rules.map(r=>r.source)).size,119+(blog.posts.length-originalPosts.length)*2)
-  const newAliases=new Set(blog.posts.filter(post=>!Object.hasOwn(dates,post.slug)).flatMap(post=>['/blog/'+post.slug,'/blog/'+post.slug+'/']))
+  const newAliases=new Set(blog.posts.filter(post=>!Object.hasOwn(dates,post.slug)).flatMap(post=>['/'+post.slug,'/'+post.slug+'/']))
   const historicalRules=rules.filter(r=>!approvedMigrationSources.has(r.source)&&!newAliases.has(r.source))
   assert.equal(historicalRules.length,111)
   for(const source of ['/'+alias,'/'+alias+'/','/blog/'+alias,'/blog/'+alias+'/']){const rule=rules.find(r=>r.source===source);assert.equal(rule.destination,target);assert.equal(rule.permanent,true)}
-  for(const rule of historicalRules.filter(r=>!r.source.includes(':path')))assert(blog.posts.some(p=>'/'+p.slug===rule.destination))
+  for(const rule of historicalRules.filter(r=>!r.source.includes(':path')))assert(blog.posts.some(p=>blog.postPath(p)===rule.destination))
 })
 
 test('the four remaining migration routes retain their exact redirects and Nosotros is no longer redirected',async()=>{

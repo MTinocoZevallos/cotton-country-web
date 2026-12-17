@@ -1,6 +1,6 @@
 "use client"
 
-import Script from "next/script"
+import TurnstileScript from "./TurnstileScript"
 import { useRef, useState } from "react"
 import styles from "./home.module.css"
 
@@ -138,11 +138,6 @@ export default function ContactForm({ home = false }: { home?: boolean }) {
 
   return (
     <>
-      <Script
-  src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-  strategy="afterInteractive"
-  onReady={renderTurnstile}
-/>
 
       <section id="contacto" data-reveal={home ? "" : undefined} aria-labelledby="contact-title" className={home ? styles.contact : "w-full bg-white py-24"}>
         <div className={home ? styles.contactGrid : "max-w-5xl mx-auto px-6"}>
@@ -152,9 +147,7 @@ export default function ContactForm({ home = false }: { home?: boolean }) {
               Solicita una propuesta personalizada
             </h2>
             <p className="mt-4 text-gray-600 text-base md:text-lg leading-relaxed">
-              Cuéntanos sobre tu empresa y el tipo de uniformes que necesitas.
-              Nuestro equipo te contactará para coordinar una propuesta adaptada
-              a tus requerimientos técnicos y de imagen.
+              Los modelos que ves en nuestra web fueron desarrollados para distintos equipos y operaciones. También podemos confeccionar cualquier diseño desde cero según lo que necesite tu organización. Cuéntanos tu idea y te preparamos una propuesta.
             </p>
           </div>
 
@@ -225,17 +218,18 @@ export default function ContactForm({ home = false }: { home?: boolean }) {
                 name="message"
                 rows={5}
                 required
-                placeholder="Ejemplo: camisas corporativas para equipo administrativo, cantidades aproximadas, fecha requerida, colores, etc."
+                placeholder="Ejemplo: camisas corporativas, casacas o un diseño especial para tu equipo; cantidades aproximadas, colores o referencias..."
                 className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm focus:outline-none focus:ring-2 focus:ring-[#01018B]"
               />
             </div>
 
             <div className={home ? styles.captchaRow : "md:col-span-2"}>
+              <TurnstileScript onReady={renderTurnstile} />
               <div ref={turnstileRef} />
             </div>
 
             {formMessage && (
-              <div className="md:col-span-2">
+              <div data-nosnippet className="md:col-span-2">
                 <p className={isSuccess ? "text-sm text-green-700" : "text-sm text-red-700"}>
                   {formMessage}
                 </p>

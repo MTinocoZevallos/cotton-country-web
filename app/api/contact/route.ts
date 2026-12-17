@@ -1,3 +1,4 @@
+import { verifyTurnstile } from "@/lib/turnstile"
 import { NextResponse } from "next/server"
 import { Resend } from "resend"
 import { contactContextText, sanitizeContactContext } from "@/lib/contact-context"
@@ -70,28 +71,8 @@ export async function POST(request: Request) {
       )
     }
 
-    const turnstileResponse = await fetch(
-      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
-      {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/x-www-form-urlencoded",
-        },
-        body: new URLSearchParams({
-          secret: turnstileSecretKey,
-          response: turnstileToken,
-        }),
-      }
-    )
-
-    const turnstileData = await turnstileResponse.json()
-
-    if (!turnstileData.success) {
-      return NextResponse.json(
-        { error: "La validación de seguridad falló. Inténtalo nuevamente." },
-        { status: 400 }
-      )
-    }
+    const validationError = await verifyTurnstile(turnstileSecretKey, turnstileToken)
+    if (validationError) return validationError
 
     const { error } = await resend.emails.send({
       from: "Cotton Country <web@cottoncountry.com.pe>",

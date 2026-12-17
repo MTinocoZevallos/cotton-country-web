@@ -12,16 +12,17 @@ const root = path.resolve(__dirname, '..')
 const plain = value => JSON.parse(JSON.stringify(value))
 
 // Execute the real TS modules with isolated transport doubles; never send email or CAPTCHA requests.
-function fixture({ resendError = null, resendException = null } = {}) {
+function fixture({ resendError = null, resendException = null, siteverify } = {}) {
   const sent = [], verified = [], logged = [], cache = new Map()
   let captchaSuccess = true
   const context = vm.createContext({
-    console: { ...console, error: (...args) => logged.push(args) }, Request, Response, URLSearchParams,
+    console: { ...console, error: (...args) => logged.push(args) }, Request, Response, AbortSignal, URLSearchParams,
     process: { env: { RESEND_API_KEY: 're_local_test', TURNSTILE_SECRET_KEY: 'local_test' } },
     fetch: async (url, options) => {
       assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify')
       verified.push(options)
-      return Response.json({ success: captchaSuccess })
+      if (siteverify) return siteverify()
+      return Response.json({ success: captchaSuccess, "error-codes": captchaSuccess ? [] : ["invalid-input-response"] })
     },
   })
   function load(file) {
@@ -202,6 +203,25 @@ const validPrivacyRequest = {
   turnstileToken: 'local-token',
 }
 
+test('both APIs distinguish consumed tokens from unavailable verification and redact provider details', async () => {
+  for (const privacy of [false, true]) {
+    for (const [siteverify, status] of [
+      [() => Response.json({ success: false, 'error-codes': ['timeout-or-duplicate'] }), 400],
+      [() => Response.json({ success: false, 'error-codes': ['internal-error', 'private-detail'] }), 503],
+      [() => Response.json({ success: true }, { status: 502 }), 503],
+      [() => { throw new Error('private-detail') }, 503],
+    ]) {
+      const f = fixture({ siteverify })
+      const response = privacy ? await f.privacyPOST(request(validPrivacyRequest)) : await f.POST(request(valid))
+      assert.equal(response.status, status)
+      assert.equal(f.sent.length, 0)
+      assert(f.verified[0].signal instanceof AbortSignal)
+      assert(f.logged.length)
+      assert.doesNotMatch(JSON.stringify(f.logged), /private-detail|local-token|local_test/)
+    }
+  }
+})
+
 test('privacy API confirms success after the simulated provider accepts the ARCO request', async () => {
   const f = fixture()
   const response = await f.privacyPOST(request(validPrivacyRequest, 'privacy-request'))
@@ -261,7 +281,7 @@ function formFixture(api, respond, { privacy = false } = {}) {
       },
     }
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' }
-    if (name === 'next/script') return { default: 'script' }
+    if (name === './TurnstileScript') return { default: 'script' }
     if (name === '@/lib/contact-context') return api.helpers
     if (name.endsWith('.css')) return { default: {} }
     throw new Error('Unexpected component dependency: ' + name)

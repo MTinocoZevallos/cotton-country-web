@@ -41,7 +41,7 @@ test('article 55 renders both approved tables with their exact values and refere
   assert.equal((html.match(/<table>/g)||[]).length,2)
   assert.equal((html.match(/scope="col"/g)||[]).length,5)
   assert.equal((html.match(/scope="row"/g)||[]).length,7)
-  for(const href of ['/como-definir-un-proyecto-de-uniformes-corporativos','/por-que-destinen-los-uniformes'])assert(html.includes('href="'+href+'"'))
+  for(const href of ['/como-definir-un-proyecto-de-uniformes-corporativos','/blog/por-que-destinen-los-uniformes'])assert(html.includes('href="'+href+'"'))
 })
 test('Markdown table support is opt-in and does not reinterpret existing articles',()=>{
   const markdown='| A | B |\n|---|---|\n| Uno | Dos |'
@@ -63,7 +63,7 @@ test('article 56 retains the opening anecdote, four-row colorfastness table and 
   assert.equal((html.match(/<table>/g)||[]).length,1)
   assert.equal((html.match(/scope="col"/g)||[]).length,2)
   assert.equal((html.match(/scope="row"/g)||[]).length,4)
-  for(const href of ['/como-definir-un-proyecto-de-uniformes-corporativos','/por-que-encogen-las-telas'])assert(html.includes('href="'+href+'"'))
+  for(const href of ['/como-definir-un-proyecto-de-uniformes-corporativos','/blog/por-que-encogen-las-telas'])assert(html.includes('href="'+href+'"'))
 })
 test('articles 54–56 use their approved lossless WebP images in covers and social metadata',()=>{
   const files=[
