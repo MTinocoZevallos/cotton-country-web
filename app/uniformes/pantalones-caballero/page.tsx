@@ -1,3 +1,4 @@
+import { modelPath } from "@/lib/uniforms"
 import type { Metadata } from "next"
 import { garmentModels } from "@/lib/garment-models"
 import Image from "next/image"
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/uniformes/pantalones-caballero" },
   openGraph: {
     title: "Pantalones de caballero corporativos | Cotton Country",
-    description: "Seis modelos de pantalones para equipos corporativos y operativos, con vistas delantera y posterior y diferentes acabados de confección.",
+    description: "Ocho modelos de pantalones para equipos corporativos y operativos, con diferentes acabados de confección.",
     url: "/uniformes/pantalones-caballero",
     siteName: "Cotton Country",
     locale: "es_PE",
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Pantalones de caballero corporativos | Cotton Country",
-    description: "Seis modelos de pantalones de drill, lanilla y trabajo para equipos corporativos y operativos.",
+    description: "Ocho modelos de pantalones de drill, lanilla y trabajo para equipos corporativos y operativos.",
     images: ["/uniformes/pantalones-caballero-2027/01_pantalon_chino_drill.png"],
   },
 }
@@ -67,6 +68,7 @@ export default function PantalonesCaballeroPage() {
                 <p className={styles.eyebrow}>Modelo {model.number} · {model.application}</p>
                 <h2 id={`modelo-${model.number}`}>{model.title}</h2>
                 <p className={styles.copy}>{model.description}</p>
+                <Link className={`${styles.link} mt-6`} href={modelPath("pantalones-caballero", model.slug)}>Ver modelo →</Link>
               </div>
             </article>
           ))}

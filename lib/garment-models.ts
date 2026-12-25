@@ -1,6 +1,7 @@
 // Single source for the approved 2027 family pages and the Uniformes catalog.
-export type EditorialCategory = "camisas" | "blusas" | "pantalones-dama" | "pantalones-caballero" | "casacas" | "polos" | "chalecos" | "sacos" | "guardapolvos"
+export type EditorialCategory = "camisas" | "blusas" | "pantalones-dama" | "pantalones-caballero" | "casacas" | "polos" | "chalecos" | "sacos" | "guardapolvos" | "scrubs"
 export type GarmentModel = {
+  slug: string
   number: string
   title: string
   image: string
@@ -16,6 +17,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
   "camisas": [
     {
       "number": "01",
+      "slug": "camisa-vestir-cuello-italiano",
       "title": "Camisa de vestir, cuello italiano",
       "image": "/uniformes/camisas-2027/01_camisa_vestir_italiano.webp",
       "width": 1199,
@@ -31,6 +33,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "02",
+      "slug": "camisa-oxford-blanca-pechera-doblada",
       "title": "Camisa Oxford blanca, pechera doblada",
       "image": "/uniformes/camisas-2027/02_camisa_oxford_blanca.webp",
       "width": 1199,
@@ -46,6 +49,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "03",
+      "slug": "camisa-oxford-azul-pechera-pespuntada",
       "title": "Camisa Oxford azul, pechera pespuntada",
       "image": "/uniformes/camisas-2027/03_camisa_oxford_azul.webp",
       "width": 1199,
@@ -61,13 +65,14 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "04",
-      "title": "Camisa tipo Columbia",
+      "slug": "camisa-outdoor",
+      "title": "Camisa outdoor",
       "image": "/uniformes/camisas-2027/04_camisa_tipo_columbia.webp",
       "width": 1312,
       "height": 1199,
       "alt": "Modelo con camisa funcional beige de manga larga y dos bolsillos delanteros con tapa",
       "application": "Uso funcional",
-      "description": "Diseño funcional para operaciones de campo y equipos que necesitan una presentación profesional en sus actividades diarias.",
+      "description": "Camisa beige de manga larga para operaciones de campo. Los dos bolsillos delanteros con tapa permiten llevar pequeños objetos durante la jornada.",
       "details": [
         "Color beige y manga larga.",
         "Dos bolsillos delanteros con tapa."
@@ -75,6 +80,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "05",
+      "slug": "camisa-safari-blanca",
       "title": "Camisa Safari blanca",
       "image": "/uniformes/camisas-2027/05_camisa_safari_blanca-individual.webp",
       "width": 1024,
@@ -93,6 +99,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
   "blusas": [
     {
       "number": "01",
+      "slug": "blusa-entallada-con-pinzas",
       "title": "Blusa entallada con pinzas",
       "image": "/uniformes/blusas-2027/01_blusa_pinzas_contraste.png",
       "width": 1199,
@@ -103,6 +110,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "02",
+      "slug": "blusa-corte-princesa",
       "title": "Blusa corte princesa",
       "image": "/uniformes/blusas-2027/02_blusa_corte_princesa.png",
       "width": 1199,
@@ -113,6 +121,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "03",
+      "slug": "blusa-corte-ingles",
       "title": "Blusa corte inglés",
       "image": "/uniformes/blusas-2027/03_blusa_corte_ingles.png",
       "width": 1199,
@@ -123,6 +132,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "04",
+      "slug": "blusa-safari",
       "title": "Blusa safari",
       "image": "/uniformes/blusas-2027/04_blusa_safari-individual.webp",
       "width": 1024,
@@ -133,6 +143,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "05",
+      "slug": "blusa-con-pinzas-escote-v",
       "title": "Blusa con pinzas y escote en V",
       "image": "/uniformes/blusas-2027/05_blusa_pinzas_escote_v.png",
       "width": 1199,
@@ -143,6 +154,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "06",
+      "slug": "blusa-vestir-manga-corta",
       "title": "Blusa de vestir manga corta",
       "image": "/uniformes/blusas-2027/06_blusa_vestir_manga_corta.png",
       "width": 1024,
@@ -153,18 +165,20 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "07",
-      "title": "Blusa cuello neru y escote en V",
+      "slug": "blusa-cuello-nehru-escote-v",
+      "title": "Blusa cuello Nehru y escote en V",
       "image": "/uniformes/blusas-2027/07_blusa_cuello_neru.png",
       "width": 1024,
       "height": 1536,
-      "alt": "Modelo con blusa blanca de cuello neru y abertura en V, delantero liso y mangas largas con puños estrechos",
+      "alt": "Modelo con blusa blanca de cuello Nehru y abertura en V, delantero liso y mangas largas con puños estrechos",
       "application": "Delantero de líneas limpias",
-      "description": "El cuello neru con abertura en V se combina con un delantero liso y pinzas laterales en el busto. Las mangas largas con puños estrechos completan una alternativa sobria para equipos de servicio y oficinas."
+      "description": "El cuello Nehru con abertura en V se combina con un delantero liso y pinzas laterales en el busto. Las mangas largas con puños estrechos completan una alternativa sobria para equipos de servicio y oficinas."
     }
   ],
   "pantalones-dama": [
     {
       "number": "01",
+      "slug": "pantalon-vestir-pretina-elasticada",
       "title": "Pantalón de vestir con pretina elasticada",
       "image": "/uniformes/pantalones-dama-2027/01_pantalon_vestir_pretina_elasticada.png",
       "alt": "Vistas delantera y posterior de pantalón de vestir gris con pretina elasticada en la espalda y bolsillos laterales",
@@ -175,6 +189,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "02",
+      "slug": "pantalon-tiro-alto-con-pinzas",
       "title": "Pantalón de tiro alto con pinzas",
       "image": "/uniformes/pantalones-dama-2027/02_pantalon_tiro_alto_sin_pretina.png",
       "alt": "Vistas de pantalón azul marino de tiro alto, con pinzas delanteras y cintura sin pretina independiente",
@@ -185,6 +200,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "03",
+      "slug": "pantalon-vestir-pretina-ancha",
       "title": "Pantalón de vestir con pretina ancha",
       "image": "/uniformes/pantalones-dama-2027/03_pantalon_vestir_pretina_ancha.png",
       "alt": "Vistas de pantalón azul marino con pretina ancha de dos botones y bolsillos laterales",
@@ -195,6 +211,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "04",
+      "slug": "pantalon-vestir-vena-central",
       "title": "Pantalón de vestir con vena central",
       "image": "/uniformes/pantalones-dama-2027/04_pantalon_vestir_vena_central.png",
       "alt": "Vistas de pantalón azul medio con pretina ancha de dos botones y vena marcada en el centro delantero de las piernas",
@@ -205,6 +222,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "05",
+      "slug": "pantalon-vestir-basta-doblada",
       "title": "Pantalón de vestir con basta doblada",
       "image": "/uniformes/pantalones-dama-2027/05_pantalon_vestir_basta_doblada.png",
       "alt": "Vistas de pantalón de vestir con pretina media, un botón y basta doblada alta; espalda con cuatro pinzas",
@@ -215,6 +233,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "06",
+      "slug": "pantalon-drill-dama",
       "title": "Pantalón de drill para dama",
       "image": "/uniformes/pantalones-dama-2027/06_pantalon_drill_dama.png",
       "alt": "Vistas delantera y posterior de pantalón de drill beige, con bolsillos laterales, bolsillos posteriores tipo ojal y zapatos bajos",
@@ -222,11 +241,34 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
       "description": "Confección en drill de corte recto, con bolsillos laterales y posteriores tipo ojal. Una alternativa funcional para equipos que necesitan movilidad y una presentación ordenada durante la jornada.",
       "width": 1312,
       "height": 1199
+    },
+    {
+      "number": "07",
+      "slug": "pantalon-corte-chino-dama",
+      "title": "Pantalón Corte Chino Dama",
+      "image": "/uniformes/pantalon-corte-chino-dama.png",
+      "width": 1024,
+      "height": 1024,
+      "alt": "Pantalón Corte Chino Dama",
+      "application": "Uso corporativo",
+      "description": "Pantalón femenino diseñado para complementar uniformes corporativos de oficina y atención al cliente. Disponible en diversas composiciones textiles para maximizar confort, movilidad y durabilidad."
+    },
+    {
+      "number": "08",
+      "slug": "pantalon-corte-jean-dama",
+      "title": "Pantalón Corte Jean Dama",
+      "image": "/uniformes/pantalon-corte-jean-dama.png",
+      "width": 1024,
+      "height": 1024,
+      "alt": "Pantalón Corte Jean Dama",
+      "application": "Uso casual",
+      "description": "Pantalón de estilo casual diseñado para actividades de campo, ventas y trabajo operativo. Combina comodidad, resistencia y una apariencia profesional adaptable a múltiples sectores."
     }
   ],
   "pantalones-caballero": [
     {
       "number": "01",
+      "slug": "pantalon-chino-drill",
       "title": "Pantalón chino de drill",
       "image": "/uniformes/pantalones-caballero-2027/01_pantalon_chino_drill.png",
       "alt": "Vistas delantera y posterior de pantalón chino de drill para caballero, con bolsillos laterales, bolsillos posteriores tipo ojal y pretina con pasadores",
@@ -237,6 +279,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "02",
+      "slug": "pantalon-drill-corte-jean",
       "title": "Pantalón de drill corte jean",
       "image": "/uniformes/pantalones-caballero-2027/02_pantalon_drill_jean_cut.png",
       "alt": "Vistas delantera y posterior de pantalón de drill corte jean, con bolsillos delanteros curvos, bolsillos posteriores de parche y basta con pespunte",
@@ -247,6 +290,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "03",
+      "slug": "pantalon-vestir-lanilla",
       "title": "Pantalón de vestir de lanilla",
       "image": "/uniformes/pantalones-caballero-2027/03_pantalon_vestir_lanilla.png",
       "alt": "Vistas delantera y posterior de pantalón negro de vestir de lanilla, con línea de planchado central en ambas piernas y basta invisible",
@@ -257,6 +301,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "04",
+      "slug": "pantalon-cargo-drill",
       "title": "Pantalón cargo de drill",
       "image": "/uniformes/pantalones-caballero-2027/04_pantalon_cargo_drill.png",
       "alt": "Vistas delantera y posterior de pantalón cargo de drill plomo, con bolsillos cargo laterales con tapa",
@@ -267,6 +312,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "05",
+      "slug": "pantalon-cargo-cintas-reflectivas",
       "title": "Pantalón cargo con cintas reflectivas",
       "image": "/uniformes/pantalones-caballero-2027/05_pantalon_cargo_reflectivo.png",
       "alt": "Vistas delantera y posterior de pantalón cargo azul marino, con bolsillos laterales y cintas reflectivas alrededor de ambas piernas",
@@ -277,6 +323,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "06",
+      "slug": "pantalon-cargo-refuerzos-rodillas",
       "title": "Pantalón cargo con refuerzos de rodilla",
       "image": "/uniformes/pantalones-caballero-2027/06_pantalon_cargo_reforzado.png",
       "alt": "Vistas delantera y posterior de pantalón de trabajo azul marino y gris, con refuerzos de rodilla, vivos reflectivos, pretina elasticada y bolsillos posteriores de parche con tapa",
@@ -284,11 +331,34 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
       "description": "El diseño bicolor azul marino y gris incorpora refuerzos en las rodillas y vivos reflectivos. La pretina elasticada favorece el ajuste, mientras los bolsillos posteriores de parche con tapa complementan una prenda orientada al trabajo operativo.",
       "width": 1536,
       "height": 1024
+    },
+    {
+      "number": "07",
+      "slug": "pantalon-corte-chino-caballero",
+      "title": "Pantalón Corte Chino Caballero",
+      "image": "/uniformes/pantalon-corte-chino-caballero.png",
+      "width": 1024,
+      "height": 1024,
+      "alt": "Pantalón Corte Chino Caballero",
+      "application": "Uso corporativo",
+      "description": "Pantalón corporativo de corte clásico que combina comodidad y presentación profesional. Puede confeccionarse en drill, algodón o tejidos con stretch para adaptarse a diferentes niveles de exigencia operativa."
+    },
+    {
+      "number": "08",
+      "slug": "pantalon-corte-jean-caballero",
+      "title": "Pantalón Corte Jean Caballero",
+      "image": "/uniformes/pantalon-corte-jean-caballero.png",
+      "width": 1024,
+      "height": 1024,
+      "alt": "Pantalón Corte Jean Caballero",
+      "application": "Uso casual",
+      "description": "Opción casual para empresas que requieren una imagen moderna y funcional. Ideal para ventas, operaciones, logística y actividades que demandan movilidad constante."
     }
   ],
   "casacas": [
     {
       "number": "01",
+      "slug": "casaca-doble-desmontable",
       "title": "Casaca doble desmontable",
       "image": "/prendas/casaca-doble-desmontable-zoomlion-2027.webp",
       "width": 1145,
@@ -303,6 +373,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "02",
+      "slug": "casaca-impermeable-tipo-saco",
       "title": "Casaca tipo saco impermeable",
       "image": "/prendas/casaca-saco-impermeable-cip.webp",
       "width": 1199,
@@ -317,8 +388,9 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "03",
+      "slug": "casaca-impermeable-cintas-reflectivas",
       "title": "Casaca impermeable con cintas reflectivas",
-      "image": "/prendas/casaca-impermeable-rija-ineco.webp",
+      "image": "/prendas/casaca-impermeable-cintas-reflectivas.webp",
       "width": 1199,
       "height": 1312,
       "alt": "Casaca roja de cuello alto, con cierre frontal cubierto y franjas claras en el torso y las mangas",
@@ -331,6 +403,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "04",
+      "slug": "casaca-sport-elegante",
       "title": "Casaca sport elegante",
       "image": "/prendas/casaca-sport-elegante-glencore-2027.webp",
       "width": 1086,
@@ -345,6 +418,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "05",
+      "slug": "casaca-acolchada",
       "title": "Casaca acolchada",
       "image": "/prendas/casaca-acolchada-electrodunas.webp",
       "width": 1199,
@@ -359,6 +433,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "06",
+      "slug": "casaca-softshell",
       "title": "Casaca softshell",
       "image": "/prendas/casaca-softshell-minera-bateas.webp",
       "width": 1199,
@@ -373,6 +448,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "07",
+      "slug": "casaca-drill-industrial",
       "title": "Casaca de drill industrial",
       "image": "/prendas/casaca-drill-industrial-2027.webp",
       "width": 1086,
@@ -389,6 +465,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
   "polos": [
     {
       "number": "01",
+      "slug": "polo-box-dama",
       "title": "Polo box para dama",
       "image": "/uniformes/polos-2027/01_polo_box_dama.webp",
       "width": 1086,
@@ -404,6 +481,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "02",
+      "slug": "polo-box-caballero",
       "title": "Polo box para caballero",
       "image": "/uniformes/polos-2027/02_polo_box_caballero.webp",
       "width": 1086,
@@ -419,6 +497,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "03",
+      "slug": "polo-cuello-v-dama",
       "title": "T-shirt cuello V para dama",
       "image": "/uniformes/polos-2027/03_tshirt_cuello_v_dama.webp",
       "width": 1086,
@@ -434,6 +513,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "04",
+      "slug": "polo-manga-larga-caballero",
       "title": "T-shirt manga larga para caballero",
       "image": "/uniformes/polos-2027/04_tshirt_manga_larga_caballero.webp",
       "width": 1086,
@@ -451,6 +531,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
   "chalecos": [
     {
       "number": "01",
+      "slug": "chaleco-acolchado-caballero",
       "title": "Chaleco acolchado caballero",
       "image": "/uniformes/chalecos-2027/01_chaleco_acolchado_caballero.webp",
       "width": 1086,
@@ -466,6 +547,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "02",
+      "slug": "chaleco-acolchado-dama",
       "title": "Chaleco acolchado dama",
       "image": "/uniformes/chalecos-2027/02_chaleco_acolchado_dama.webp",
       "width": 1086,
@@ -481,6 +563,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "03",
+      "slug": "chaleco-pano-caballero",
       "title": "Chaleco de paño caballero",
       "image": "/uniformes/chalecos-2027/03_chaleco_pano_caballero.webp",
       "width": 1086,
@@ -495,6 +578,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "04",
+      "slug": "chaleco-pano-dama",
       "title": "Chaleco de paño dama",
       "image": "/uniformes/chalecos-2027/04_chaleco_pano_dama.webp",
       "width": 1086,
@@ -509,6 +593,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "05",
+      "slug": "chaleco-reflectivo-basico",
       "title": "Chaleco reflectivo básico",
       "image": "/uniformes/chalecos-2027/05_chaleco_reflectivo_basico.webp",
       "width": 1086,
@@ -523,6 +608,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "06",
+      "slug": "chaleco-impermeable-reflectivo",
       "title": "Chaleco impermeable",
       "image": "/uniformes/chalecos-2027/06_chaleco_impermeable.webp",
       "width": 1086,
@@ -537,6 +623,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "07",
+      "slug": "chaleco-multibolsillos",
       "title": "Chaleco multibolsillos",
       "image": "/uniformes/chalecos-2027/07_chaleco_multibolsillos.webp",
       "width": 1086,
@@ -553,7 +640,8 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
   "sacos": [
     {
       "number": "01",
-      "title": "Saco corte princesa azul Columbia",
+      "slug": "saco-azul-corte-princesa",
+      "title": "Saco azul de corte princesa",
       "image": "/uniformes/sacos-2027/01_saco_princesa_azul_columbia.webp",
       "width": 1086,
       "height": 1448,
@@ -568,6 +656,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "02",
+      "slug": "saco-corto-gris-dama",
       "title": "Saco corto gris de dama",
       "image": "/uniformes/sacos-2027/02_saco_corto_gris_dama.webp",
       "width": 1086,
@@ -583,6 +672,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     },
     {
       "number": "03",
+      "slug": "saco-slim-fit-caballero",
       "title": "Saco slim fit de caballero",
       "image": "/uniformes/sacos-2027/03_saco_slimfit_caballero.webp",
       "width": 1086,
@@ -599,6 +689,7 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
   ],
   "guardapolvos": [{
     number: "01",
+    slug: "guardapolvo-blanco-manga-larga",
     title: "Guardapolvo",
     image: "/prendas/guardapolvo-cotton-country.webp",
     width: 1024,
@@ -607,4 +698,17 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
     application: "Fabricación bajo pedido",
     description: "Guardapolvo de Cotton Country como referencia de las prendas que fabricamos bajo pedido. Podemos desarrollar el modelo con distintas especificaciones, materiales, colores y acabados según los requerimientos de cada proyecto.",
   }],
+  "scrubs": [
+    {
+      "number": "01",
+      "slug": "scrub-dentista",
+      "title": "Scrub Dentista",
+      "image": "/uniformes/scrub-dentista.png",
+      "width": 864,
+      "height": 1184,
+      "alt": "Scrub Dentista",
+      "application": "Atención odontológica",
+      "description": "Uniforme médico diseñado para consultorios odontológicos, clínicas y centros de salud. Confeccionado en tejidos tecnológicos de fácil mantenimiento que brindan comodidad, higiene y una imagen profesional durante toda la jornada."
+    }
+  ],
 }

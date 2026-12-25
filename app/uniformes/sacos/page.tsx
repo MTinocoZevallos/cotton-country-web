@@ -1,3 +1,4 @@
+import { modelPath } from "@/lib/uniforms"
 import type { Metadata } from "next"
 import Image from "next/image"
 import Link from "next/link"
@@ -64,6 +65,7 @@ export default function SacosPage() {
                 <ul className={styles.list}>
                   {model.details?.map(detail => <li key={detail}>{detail}</li>)}
                 </ul>
+                <Link className={`${styles.link} mt-6`} href={modelPath("sacos", model.slug)}>Ver modelo →</Link>
               </div>
             </article>
           ))}

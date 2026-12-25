@@ -2,6 +2,8 @@ import type { Metadata } from "next"
 import Link from "next/link"
 import Image from "next/image"
 import { notFound } from "next/navigation"
+import ModelDetail from "@/components/uniforms/ModelDetail"
+import { garmentMetadata } from "@/lib/garment-metadata"
 import { casePath, garmentCategories, garments, publishedCases } from "@/lib/uniforms"
 import { contactHref } from "@/lib/contact-context"
 import { editorialSerif } from "@/components/home-font"
@@ -10,13 +12,32 @@ import CaseSeasons from "@/components/uniforms/CaseSeasons"
 import styles from "@/components/uniforms/uniforms.module.css"
 type Params = { sector: string; caseId: string }
 function getCase(params: Params) { return publishedCases.find(item => item.sector === params.sector && item.id === params.caseId) }
-export function generateStaticParams() { return publishedCases.map(item => ({ sector: item.sector, caseId: item.id })) }
+
+export const dynamicParams = false
+
+function getModel(params: Params) {
+  return garments.find(model => model.category === params.sector && model.slug === params.caseId)
+}
+
+export function generateStaticParams() {
+  return [
+    ...publishedCases.map(item => ({ sector: item.sector, caseId: item.id })),
+    ...garments.map(model => ({ sector: model.category, caseId: model.slug })),
+  ]
+}
+
 export async function generateMetadata({ params }: { params: Promise<Params> }): Promise<Metadata> {
-  const item = getCase(await params)
+  const route = await params
+  const model = getModel(route)
+  if (model) return garmentMetadata(model.category, model, `${model.name} | Cotton Country`, model.description)
+  const item = getCase(route)
   return item ? { title: item.seo?.title ?? `${item.client}: proyecto de uniformes | Cotton Country`, description: item.seo?.description ?? item.story.solution, alternates: { canonical: casePath(item) } } : { robots: { index: false, follow: false } }
 }
 export default async function CasePage({ params }: { params: Promise<Params> }) {
-  const item = getCase(await params)
+  const route = await params
+  const model = getModel(route)
+  if (model) return <ModelDetail model={model} />
+  const item = getCase(route)
   if (!item) notFound()
   const related = garments.filter(garment => item.garmentIds.includes(garment.id))
   const labels = { requirement: "El requerimiento", challenge: "El desafío", solution: "Nuestra solución", result: "El resultado" }

@@ -1,4 +1,5 @@
-import type { Metadata } from "next"
+import { modelPath } from "@/lib/uniforms"
+import { garmentMetadata } from "@/lib/garment-metadata"
 import { garmentModels } from "@/lib/garment-models"
 import Image from "next/image"
 import Link from "next/link"
@@ -6,13 +7,14 @@ import { editorialSerif } from "@/components/home-font"
 import styles from "@/components/uniforms/uniforms.module.css"
 import { contactHref } from "@/lib/contact-context"
 
-export const metadata: Metadata = {
-  title: "Camisas corporativas | Cotton Country",
-  description: "Camisas de vestir, Oxford y funcionales. Desarrollamos cortes, cuellos, pecheras y acabados según las necesidades de cada empresa.",
-  alternates: { canonical: "/uniformes/camisas" },
-}
-
 const models = garmentModels["camisas"]
+
+export const metadata = garmentMetadata(
+  "camisas", models[0],
+  "Camisas corporativas | Cotton Country",
+  "Camisas de vestir, Oxford y funcionales. Desarrollamos cortes, cuellos, pecheras y acabados según las necesidades de cada empresa.",
+  "/uniformes/camisas",
+)
 
 export default function CamisasPage() {
   return (
@@ -49,6 +51,7 @@ export default function CamisasPage() {
                 <ul className={styles.list}>
                   {model.details?.map((detail) => <li key={detail}>{detail}</li>)}
                 </ul>
+                <Link className={`${styles.link} mt-6`} href={modelPath("camisas", model.slug)}>Ver modelo →</Link>
               </div>
             </article>
           ))}

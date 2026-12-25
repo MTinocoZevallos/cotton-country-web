@@ -4,10 +4,15 @@ import fs from 'node:fs'
 import ts from 'typescript'
 import { load } from '../scripts/blog_integrity.mjs'
 
-test('sitemap has 87 unique production URLs and includes both commercial routes once', () => {
+test('sitemap has 138 unique production URLs and includes both commercial routes once', () => {
   const entries = load('app/sitemap.ts').default()
-  assert.equal(entries.length, 87)
-  assert.equal(new Set(entries.map(({ url }) => url)).size, 87)
+  assert.equal(entries.length, 138)
+  assert.equal(new Set(entries.map(({ url }) => url)).size, 138)
+  const { garments, modelPath } = load('lib/uniforms.ts')
+  for (const item of garments) {
+    const expected = 'https://cottoncountry.com.pe' + modelPath(item.category, item.slug)
+    assert(entries.some(entry => entry.url === expected))
+  }
   for (const route of ['/contacto', '/proveedor-de-uniformes-corporativos']) {
     const matches = entries.filter(({ url }) => url === 'https://cottoncountry.com.pe' + route)
     assert.equal(matches.length, 1)

@@ -1,19 +1,17 @@
-import type { Metadata } from "next"
+import { garmentMetadata } from "@/lib/garment-metadata"
+import { garments, modelPath } from "@/lib/uniforms"
 import { contactHref } from "@/lib/contact-context"
 import Image from "next/image"
 import Link from "next/link"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "https://cottoncountry.com.pe/uniformes/scrubs" },
-}
+const items = garments.filter(item => item.category === "scrubs")
 
-const items = [
-  {
-    title: "Scrub Dentista",
-    image: "/uniformes/scrub-dentista.png",
-    text: "Uniforme médico diseñado para consultorios odontológicos, clínicas y centros de salud. Confeccionado en tejidos tecnológicos de fácil mantenimiento que brindan comodidad, higiene y una imagen profesional durante toda la jornada.",
-  },
-]
+export const metadata = garmentMetadata(
+  "scrubs", items[0],
+  "Scrubs y uniformes para salud | Cotton Country",
+  "Scrubs para equipos de odontología, clínicas y centros de salud. Explora diseños y acabados para la jornada de atención.",
+  "/uniformes/scrubs",
+)
 
 export default function ScrubsPage() {
   return (
@@ -44,26 +42,29 @@ export default function ScrubsPage() {
         <div className="max-w-md">
           {items.map((item) => (
             <article
-              key={item.title}
+              key={item.name}
               className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition"
             >
               <div className="relative h-[520px] w-full">
                 <Image
                   src={item.image}
-                  alt={item.title}
+                  alt={item.alt}
                   fill
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
 
               <div className="p-6">
-                <h2 className="text-xl font-semibold text-gray-900">
-                  {item.title}
+                <h2 id={`modelo-${item.number}`} className="scroll-mt-24 text-xl font-semibold text-gray-900">
+                  {item.name}
                 </h2>
 
                 <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                  {item.text}
+                  {item.description}
                 </p>
+                <Link className="mt-5 inline-block text-sm text-[#01018B] underline underline-offset-4" href={modelPath(item.category, item.slug)}>
+                  Ver modelo →
+                </Link>
               </div>
             </article>
           ))}

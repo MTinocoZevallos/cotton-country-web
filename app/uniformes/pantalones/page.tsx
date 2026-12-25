@@ -1,34 +1,20 @@
-import type { Metadata } from "next"
+import { garmentMetadata } from "@/lib/garment-metadata"
+import { garments, modelPath } from "@/lib/uniforms"
 import { contactHref } from "@/lib/contact-context"
 import Image from "next/image"
 import Link from "next/link"
 
-export const metadata: Metadata = {
-  alternates: { canonical: "https://cottoncountry.com.pe/uniformes/pantalones" },
-}
-
 const items = [
-  {
-    title: "Pantalón Corte Chino Caballero",
-    image: "/uniformes/pantalon-corte-chino-caballero.png",
-    text: "Pantalón corporativo de corte clásico que combina comodidad y presentación profesional. Puede confeccionarse en drill, algodón o tejidos con stretch para adaptarse a diferentes niveles de exigencia operativa.",
-  },
-  {
-    title: "Pantalón Corte Chino Dama",
-    image: "/uniformes/pantalon-corte-chino-dama.png",
-    text: "Pantalón femenino diseñado para complementar uniformes corporativos de oficina y atención al cliente. Disponible en diversas composiciones textiles para maximizar confort, movilidad y durabilidad.",
-  },
-  {
-    title: "Pantalón Corte Jean Caballero",
-    image: "/uniformes/pantalon-corte-jean-caballero.png",
-    text: "Opción casual para empresas que requieren una imagen moderna y funcional. Ideal para ventas, operaciones, logística y actividades que demandan movilidad constante.",
-  },
-  {
-    title: "Pantalón Corte Jean Dama",
-    image: "/uniformes/pantalon-corte-jean-dama.png",
-    text: "Pantalón de estilo casual diseñado para actividades de campo, ventas y trabajo operativo. Combina comodidad, resistencia y una apariencia profesional adaptable a múltiples sectores.",
-  },
-]
+  "pantalon-corte-chino-caballero", "pantalon-corte-chino-dama",
+  "pantalon-corte-jean-caballero", "pantalon-corte-jean-dama",
+].map(slug => garments.find(item => item.slug === slug)!)
+
+export const metadata = garmentMetadata(
+  items[0].category, items[0],
+  "Pantalones corporativos | Cotton Country",
+  "Pantalones de corte chino y jean para dama y caballero. Encuentra opciones para equipos administrativos, comerciales y operativos.",
+  "/uniformes/pantalones",
+)
 
 export default function PantalonesPage() {
   return (
@@ -56,29 +42,37 @@ export default function PantalonesPage() {
           </p>
         </div>
 
+        <nav aria-label="Pantalones por categoría" className="mb-10 flex flex-wrap gap-6 text-[#01018B] underline underline-offset-4">
+          <Link href="/uniformes/pantalones-dama">Pantalones de dama</Link>
+          <Link href="/uniformes/pantalones-caballero">Pantalones de caballero</Link>
+        </nav>
+
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
           {items.map((item) => (
             <article
-              key={item.title}
+              key={item.name}
               className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm hover:shadow-md transition"
             >
               <div className="relative h-[420px] w-full">
                 <Image
                   src={item.image}
-                  alt={item.title}
+                  alt={item.alt}
                   fill
-                  className="object-cover"
+                  className="object-contain"
                 />
               </div>
 
               <div className="p-6">
                 <h2 className="text-xl font-semibold text-gray-900">
-                  {item.title}
+                  {item.name}
                 </h2>
 
                 <p className="mt-3 text-sm text-gray-600 leading-relaxed">
-                  {item.text}
+                  {item.description}
                 </p>
+                <Link className="mt-5 inline-block text-sm text-[#01018B] underline underline-offset-4" href={modelPath(item.category, item.slug)}>
+                  Ver modelo →
+                </Link>
               </div>
             </article>
           ))}

@@ -1,3 +1,4 @@
+import { modelPath } from "@/lib/uniforms"
 import type { Metadata } from "next"
 import { garmentModels } from "@/lib/garment-models"
 import Image from "next/image"
@@ -13,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/uniformes/pantalones-dama" },
   openGraph: {
     title: "Pantalones de dama corporativos | Cotton Country",
-    description: "Seis modelos de pantalones de vestir y de drill para equipos corporativos, con vistas delantera y posterior y diferentes acabados de confección.",
+    description: "Ocho modelos de pantalones de vestir y de drill para equipos corporativos, con diferentes acabados de confección.",
     url: "/uniformes/pantalones-dama",
     siteName: "Cotton Country",
     locale: "es_PE",
@@ -28,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Pantalones de dama corporativos | Cotton Country",
-    description: "Seis modelos de pantalones de vestir y de drill para uniformes corporativos.",
+    description: "Ocho modelos de pantalones de vestir y de drill para uniformes corporativos.",
     images: ["/uniformes/pantalones-dama-2027/01_pantalon_vestir_pretina_elasticada.png"],
   },
 }
@@ -66,6 +67,7 @@ export default function PantalonesDamaPage() {
                 <p className={styles.eyebrow}>Modelo {model.number} · {model.application}</p>
                 <h2 id={`modelo-${model.number}`}>{model.title}</h2>
                 <p className={styles.copy}>{model.description}</p>
+                <Link className={`${styles.link} mt-6`} href={modelPath("pantalones-dama", model.slug)}>Ver modelo →</Link>
               </div>
             </article>
           ))}

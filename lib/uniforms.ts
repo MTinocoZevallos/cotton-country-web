@@ -1,4 +1,4 @@
-import { garmentModels } from "./garment-models"
+import { garmentModels, type GarmentModel } from "./garment-models"
 
 export const garmentCategories = [
   { id: "camisas", name: "Camisas", href: "/uniformes/camisas" },
@@ -9,6 +9,7 @@ export const garmentCategories = [
   { id: "chalecos", name: "Chalecos", href: "/uniformes/chalecos" },
   { id: "casacas", name: "Casacas", href: "/uniformes/casacas" },
   { id: "sacos", name: "Sacos", href: "/uniformes/sacos" },
+  { id: "scrubs", name: "Scrubs", href: "/uniformes/scrubs" },
   { id: "guardapolvos", name: "Guardapolvos", href: "/uniformes?categoria=guardapolvos" },
 ] as const
 export type GarmentCategory = typeof garmentCategories[number]["id"]
@@ -21,19 +22,24 @@ export const sectors: { id: SectorId; name: string; public: boolean; title: stri
   { id: "seguridad", name: "Seguridad privada", public: false, title: "Uniformes conforme al requerimiento de cada operación.", intro: "Desarrollamos prendas bajo pedido para equipos de seguridad privada, considerando sus funciones, condiciones de trabajo y presentación corporativa. Los materiales y detalles se acuerdan a partir de las especificaciones del cliente.", criteria: ["Actividades y condiciones de uso del personal.", "Identificación corporativa y diferenciación de funciones.", "Materiales, tallaje y acabados definidos para el proyecto."] },
   { id: "horeca", name: "HORECA", public: false, title: "Uniformes para los equipos de hospitalidad y servicio.", intro: "Fabricamos prendas bajo pedido para hoteles, restaurantes y servicios de alimentación. Cada proyecto considera las funciones de cocina, atención y operación, junto con los requisitos de presentación y mantenimiento del cliente.", criteria: ["Funciones del personal y condiciones de la jornada.", "Presentación, materiales y necesidades de mantenimiento.", "Tallaje y especificaciones acordadas para cada área."] },
 ]
-export type Garment = { id: string; category: GarmentCategory; number: string; name: string; image: string; width: number; height: number; alt: string; description: string; caseId?: string }
+export type Garment = Omit<GarmentModel, "title"> & {
+  id: string
+  category: GarmentCategory
+  name: string
+  caseId?: string
+}
+
+export function modelPath(category: GarmentCategory, slug: string) {
+  return `/uniformes/${category}/${slug}`
+}
+
 // Only approved editorial models enter the catalog. Case associations are separate.
 export const garments: Garment[] = Object.entries(garmentModels).flatMap(([category, models]) =>
-  models.map(model => ({
+  models.map(({ title, ...model }) => ({
+    ...model,
     id: `${category}-${model.number}`,
     category: category as GarmentCategory,
-    number: model.number,
-    name: model.title,
-    image: model.image,
-    width: model.width,
-    height: model.height,
-    alt: model.alt,
-    description: model.description,
+    name: title,
   }))
 )
 export type CasePhoto = { src: string; alt: string; evidence: string; width?: number; height?: number; caption?: string }

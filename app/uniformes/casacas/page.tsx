@@ -1,3 +1,4 @@
+import { modelPath } from "@/lib/uniforms"
 import type { Metadata } from "next"
 import { garmentModels } from "@/lib/garment-models"
 import Image from "next/image"
@@ -71,6 +72,7 @@ export default function CasacasPage() {
                   {model.details?.map(detail => <li key={detail}>{detail}</li>)}
                 </ul>
                 <p className={styles.copy}>{model.description}</p>
+                <Link className={`${styles.link} mt-6`} href={modelPath("casacas", model.slug)}>Ver modelo →</Link>
               </div>
             </article>
           ))}

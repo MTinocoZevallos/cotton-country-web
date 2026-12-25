@@ -1,4 +1,5 @@
-import type { Metadata } from "next"
+import { modelPath } from "@/lib/uniforms"
+import { garmentMetadata } from "@/lib/garment-metadata"
 import { garmentModels } from "@/lib/garment-models"
 import Image from "next/image"
 import Link from "next/link"
@@ -6,13 +7,14 @@ import { editorialSerif } from "@/components/home-font"
 import styles from "@/components/uniforms/uniforms.module.css"
 import { contactHref } from "@/lib/contact-context"
 
-export const metadata: Metadata = {
-  title: "Blusas corporativas | Cotton Country",
-  description: "Blusas corporativas con pinzas, cortes princesa e inglés, safari y cuello neru. Alternativas de cuello, manga y acabados para distintos entornos laborales.",
-  alternates: { canonical: "/uniformes/blusas" },
-}
-
 const models = garmentModels["blusas"]
+
+export const metadata = garmentMetadata(
+  "blusas", models[0],
+  "Blusas corporativas | Cotton Country",
+  "Blusas corporativas con pinzas, cortes princesa e inglés, safari y cuello Nehru. Alternativas de cuello, manga y acabados para distintos entornos laborales.",
+  "/uniformes/blusas",
+)
 
 export default function BlusasPage() {
   return (
@@ -46,6 +48,7 @@ export default function BlusasPage() {
                 <p className={styles.eyebrow}>Modelo {model.number} · {model.application}</p>
                 <h2 id={`modelo-${model.number}`}>{model.title}</h2>
                 <p className={styles.copy}>{model.description}</p>
+                <Link className={`${styles.link} mt-6`} href={modelPath("blusas", model.slug)}>Ver modelo →</Link>
               </div>
             </article>
           ))}

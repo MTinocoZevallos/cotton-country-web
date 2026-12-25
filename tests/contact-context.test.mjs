@@ -48,12 +48,20 @@ function fixture({ resendError = null, resendException = null, siteverify } = {}
 const valid = { name: 'Prueba', phone: '999999999', email: 'test@example.org', ruc: '20123456789', message: 'Prueba local', turnstileToken: 'local-token' }
 const request = (body, endpoint = 'contact') => new Request(`http://localhost/api/${endpoint}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
-test('the catalog contains exactly 46 distinct approved models and no legacy photographs', () => {
+test('the catalog contains exactly 51 distinct models with semantic URLs', () => {
   const { data, models } = fixture()
-  const counts = { camisas: 5, blusas: 7, 'pantalones-dama': 6, 'pantalones-caballero': 6, casacas: 7, polos: 4, chalecos: 7, sacos: 3, guardapolvos: 1 }
-  assert.equal(data.garments.length, 46)
-  assert.equal(new Set(data.garments.map(item => item.id)).size, 46)
-  assert.equal(new Set(data.garments.map(item => item.image)).size, 46)
+  const counts = { camisas: 5, blusas: 7, 'pantalones-dama': 8, 'pantalones-caballero': 8, casacas: 7, polos: 4, chalecos: 7, sacos: 3, guardapolvos: 1, scrubs: 1 }
+  assert.equal(data.garments.length, 51)
+  assert.equal(new Set(data.garments.map(item => item.id)).size, 51)
+  assert.equal(new Set(data.garments.map(item => item.image)).size, 51)
+  const paths = data.garments.map(item => data.modelPath(item.category, item.slug))
+  assert.equal(new Set(paths).size, 51)
+  for (const url of paths) {
+    assert.match(url, /^\/uniformes\/[a-z-]+\/[a-z0-9]+(-[a-z0-9]+)*$/)
+    assert(!data.publishedCases.some(item => data.casePath(item) === url))
+    const jpeg = path.join(root, 'public', 'og', url + '.jpg')
+    assert(fs.statSync(jpeg).size < 200000)
+  }
   for (const [category, count] of Object.entries(counts)) {
     const items = data.garments.filter(item => item.category === category)
     assert.equal(items.length, count)
@@ -96,7 +104,7 @@ test('Decor Center publishes four approved outfits; individual photos remain pen
   const { data } = fixture()
   assert.equal(data.projectCases.length, 6)
   assert.deepEqual(plain(data.sectors.filter(item => item.public).map(item => item.id)), ['educacion', 'retail'])
-  assert.equal(data.garmentCategories.length, 9)
+  assert.equal(data.garmentCategories.length, 10)
   assert.deepEqual(plain(data.publishedCases.map(item => item.id)), ['decor-center', 'avinka', 'isil', 'columbia'])
   const decor = data.publishedCases[0]
   assert.equal(decor.seasons.flatMap(season => season.outfits).filter(outfit => outfit.status === "published" && outfit.fullImage).length, 4)
