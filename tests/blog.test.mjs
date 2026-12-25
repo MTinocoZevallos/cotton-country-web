@@ -55,8 +55,8 @@ test('Preview social assets use the deployment host while canonical and producti
     process.env.VERCEL_ENV='preview';process.env.VERCEL_URL='cotton-review.example.vercel.app'
     const meta=blog.postMetadata(blog.posts[0])
     assert.equal(new URL(meta.openGraph.images[0].url).hostname,'cotton-review.example.vercel.app')
-    assert.equal(meta.openGraph.url,'https://cottoncountry.com.pe/'+blog.posts[0].slug)
-    assert.equal(meta.alternates.canonical,'/'+blog.posts[0].slug)
+    assert.equal(meta.openGraph.url,'https://cottoncountry.com.pe/blog/'+blog.posts[0].slug)
+    assert.equal(meta.alternates.canonical,'/blog/'+blog.posts[0].slug)
     process.env.VERCEL_ENV='production'
     assert.equal(new URL(blog.postMetadata(blog.posts[0]).openGraph.images[0].url).hostname,'cottoncountry.com.pe')
   }finally{for(const [key,value]of Object.entries(saved)){if(value===undefined)delete process.env[key];else process.env[key]=value}}
@@ -71,7 +71,7 @@ test('unsafe schemes and raw HTML cannot execute while valid emphasis, headings,
   const {default:Content}=load(path.join(root,'components/blog/Content.tsx'))
   const blocks=content.parseContent('## Un título\n### Otro título\n* Uno\n* Dos\nTexto **importante** <a onclick="bad()" href="/blog/la-talla-peruana">válido</a>.\n<a href="jav&#x61;script:alert(1)">sin ejecución</a>\n<script>bad()</script>\n<img src=x onerror=bad()>')
   const html=renderToStaticMarkup(createElement(Content,{blocks}))
-  assert(html.includes('<h2 id="un-titulo">'));assert(html.includes('<h3 id="otro-titulo">'));assert(html.includes('<ul>'));assert(html.includes('<strong>importante</strong>'));assert(html.includes('href="/la-talla-peruana"'))
+  assert(html.includes('<h2 id="un-titulo">'));assert(html.includes('<h3 id="otro-titulo">'));assert(html.includes('<ul>'));assert(html.includes('<strong>importante</strong>'));assert(html.includes('href="/blog/la-talla-peruana"'))
   assert(!html.includes('<script>'));assert(!html.includes('<img '));assert(!html.includes('href="javascript:'));assert(!html.includes(' onclick='));assert(html.includes('sin ejecución'))
   assert.equal(content.parseContent('## Repetido\n## Repetido')[1].id,'repetido-2')
 })
@@ -80,8 +80,8 @@ test('article schema agrees with canonical URLs and never fabricates publication
   assert(!blog.serializeStructuredData({text:'</script><script>alert(1)</script>'}).includes('<'))
 })
 test('only identified aliases normalize; relative paths, queries and fragments remain usable',()=>{
-  assert.equal(paths.normalizeBlogHref('/blog/la-talla-peruana/'),'/'+'la-talla-peruana')
-  assert.equal(paths.normalizeBlogHref('http://www.cottoncountry.com.pe/blog/la-talla-peruana/?origen=archivo#seccion'),'/la-talla-peruana?origen=archivo#seccion')
+  assert.equal(paths.normalizeBlogHref('/blog/la-talla-peruana/'),'/blog/la-talla-peruana')
+  assert.equal(paths.normalizeBlogHref('http://www.cottoncountry.com.pe/blog/la-talla-peruana/?origen=archivo#seccion'),'/blog/la-talla-peruana?origen=archivo#seccion')
   assert.equal(paths.normalizeBlogHref('/blog/no-identificado'),'/blog/no-identificado')
   assert.equal(paths.normalizeBlogHref('/uniformes/camisas'),'/uniformes/camisas')
   assert.equal(blog.pageNumber('0')>0,false)
@@ -108,11 +108,11 @@ const baseline=JSON.parse(fs.readFileSync(path.join(root,'docs/blog-2027/editori
 const dates=JSON.parse(fs.readFileSync(path.join(root,'tests/fixtures/blog-publication-dates.json'))).dates
 const originalPosts=blog.posts.filter(post=>Object.hasOwn(dates,post.slug))
 const withoutLinks=text=>text.replace(/\[([^\]\n]+)\]\([^\s)]+\)/g,'$1')
-test('all 53 original slugs and canonical paths survive and receive the exact owner-supplied date',()=>{
+test('all 53 original slugs move under /blog and receive the exact owner-supplied date',()=>{
   assert.equal(originalPosts.length,53);assert.equal(new Set(originalPosts.map(p=>p.slug)).size,53)
   assert.deepEqual(new Set(originalPosts.map(p=>p.slug)),new Set(baseline.posts.map(p=>p.slug)))
   assert.deepEqual(new Set(Object.keys(dates)),new Set(originalPosts.map(p=>p.slug)))
-  for(const post of originalPosts){assert.equal(post.publishedAt,dates[post.slug]);assert(publication.originalPublicationTime(post.publishedAt));assert.equal(post.canonicalPath,baseline.posts.find(p=>p.slug===post.slug).canonicalPath)}
+  for(const post of originalPosts){assert.equal(post.publishedAt,dates[post.slug]);assert(publication.originalPublicationTime(post.publishedAt));assert.equal(post.canonicalPath,"/blog"+baseline.posts.find(p=>p.slug===post.slug).canonicalPath)}
 })
 
 
@@ -148,7 +148,7 @@ test('the approved Guardapolvo photo is visible and the cotton photograph is not
 test('contextual italic and link markup renders as safe semantic HTML',()=>{
   const {default:Content}=load(path.join(root,'components/blog/Content.tsx'))
   const html=renderToStaticMarkup(createElement(Content,{blocks:content.parseContent('Una tela *Oxford* y [su composición](/el-algodon-se-caso-con-el-poliester-en-oxford).')}))
-  assert(html.includes('<em>Oxford</em>'));assert(html.includes('href="/el-algodon-se-caso-con-el-poliester-en-oxford"'))
+  assert(html.includes('<em>Oxford</em>'));assert(html.includes('href="/blog/el-algodon-se-caso-con-el-poliester-en-oxford"'))
 })
 
 test('blog Preview metadata is noindex without changing production indexability',()=>{
@@ -173,15 +173,23 @@ const approvedMigrationRedirects=[
 ]
 const approvedMigrationSources=new Set(approvedMigrationRedirects.flatMap(([source])=>[source,source+'/']))
 test('the single Word alias and all existing blog aliases redirect directly without changing canonical slugs',async()=>{
-  const alias='el-nino-2026-2027-impacto-industria-textil-peru',target='/el-fenomeno-del-nino-y-su-impacto-en-la-industria-textil'
+  const alias='el-nino-2026-2027-impacto-industria-textil-peru',target='/blog/el-fenomeno-del-nino-y-su-impacto-en-la-industria-textil'
   assert.equal(paths.normalizeBlogHref('/'+alias),target);assert.equal(paths.normalizeBlogHref('/blog/'+alias+'/'),target)
   const rules=await load(path.join(root,'next.config.ts')).default.redirects()
-  assert.equal(rules.length,119+(blog.posts.length-originalPosts.length)*2);assert.equal(new Set(rules.map(r=>r.source)).size,119+(blog.posts.length-originalPosts.length)*2)
-  const newAliases=new Set(blog.posts.filter(post=>!Object.hasOwn(dates,post.slug)).flatMap(post=>['/'+post.slug,'/'+post.slug+'/']))
-  const historicalRules=rules.filter(r=>!approvedMigrationSources.has(r.source)&&!newAliases.has(r.source))
-  assert.equal(historicalRules.length,111)
+  const sources = new Set(rules.map(rule => rule.source))
+  assert.equal(sources.size, rules.length)
+  for (const post of blog.posts) {
+    const destination = '/blog/' + post.slug
+    assert.equal(blog.postPath(post), destination)
+    assert.equal(post.canonicalPath, destination)
+    assert(!sources.has(destination))
+    for (const source of ['/' + post.slug, '/' + post.slug + '/']) {
+      const rule = rules.find(item => item.source === source)
+      assert.equal(rule.destination, destination)
+      assert.equal(rule.permanent, true)
+    }
+  }
   for(const source of ['/'+alias,'/'+alias+'/','/blog/'+alias,'/blog/'+alias+'/']){const rule=rules.find(r=>r.source===source);assert.equal(rule.destination,target);assert.equal(rule.permanent,true)}
-  for(const rule of historicalRules.filter(r=>!r.source.includes(':path')))assert(blog.posts.some(p=>blog.postPath(p)===rule.destination))
 })
 
 test('the four remaining migration routes retain their exact redirects and Nosotros is no longer redirected',async()=>{

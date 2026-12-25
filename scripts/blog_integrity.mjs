@@ -56,7 +56,7 @@ export function verifyAll(){
   assert.deepEqual(new Set(originalPosts.map(p=>p.slug)),new Set(Object.keys(dates)))
   const articles=source.articles.map(original=>{
     const post=posts.find(p=>p.slug===original.slug);assert(post,original.slug)
-    assert.equal(post.publishedAt,dates[post.slug]);assert.equal(post.canonicalPath,'/'+post.slug)
+    assert.equal(post.publishedAt,dates[post.slug]);assert.equal(post.canonicalPath,'/blog/'+post.slug)
     assert.equal(post.updatedAt,undefined,'A technical restoration is not an editorial revision')
     const sha256=verifyPost(post,original)
     return {id:original.id,slug:post.slug,publishedAt:post.publishedAt,originalTitle:true,integrity:true,normalizedTextSHA256:sha256}

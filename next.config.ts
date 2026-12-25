@@ -19,12 +19,12 @@ const nextConfig: NextConfig = {
       ].flatMap(rule => [rule.source, `${rule.source}/`].map(source => ({ ...rule, source }))),
       ...Object.entries(documentaryBlogAliases).flatMap(([alias, slug]) =>
         [`/${alias}`, `/${alias}/`, `/blog/${alias}`, `/blog/${alias}/`].map(source => ({
-          source, destination: `/${slug}`, permanent: true,
+          source, destination: postPath({ slug }), permanent: true,
         }))
       ),
       ...posts.flatMap(post => {
         const destination = postPath(post)
-        const alias = destination.startsWith("/blog/") ? `/${post.slug}` : `/blog/${post.slug}`
+        const alias = `/${post.slug}`
         return [alias, `${alias}/`].map(source => ({ source, destination, permanent: true }))
       }),
       { source: "/:path+/", destination: "/:path+", permanent: true },

@@ -10,10 +10,10 @@ const approved=JSON.parse(fs.readFileSync(new URL('./fixtures/blog-54-57-approve
 const baseline=JSON.parse(fs.readFileSync(new URL('./fixtures/blog-before-54-57.json',import.meta.url)))
 const prose=text=>normalize(text.split('\n').map(line=>line.replace(/^#{1,3}\s+/,'').replace(/^\d+[.)]\s+/,'').replace(/^[-*]\s+/,'')).join(' '))
 
-test('the original 53 complete records, approved images and related recommendations remain identical',()=>{
+test('apart from canonical paths, the original 53 complete records, approved images and related recommendations remain identical',()=>{
   for(const [slug,old]of Object.entries(baseline.posts)){
     const post=blog.posts.find(p=>p.slug===slug);assert(post)
-    assert.equal(crypto.createHash('sha256').update(JSON.stringify(post)).digest('hex'),old.sha256,slug)
+    assert.equal(crypto.createHash('sha256').update(JSON.stringify({ ...post, canonicalPath: '/' + slug })).digest('hex'),old.sha256,slug)
     assert.deepEqual(blog.getPostImage(slug),old.image)
     assert.deepEqual(blog.relatedPosts(post).map(p=>p.slug),old.related)
   }
@@ -23,7 +23,7 @@ test('four new articles retain every approved word, title and slug and use the a
   for(const source of approved){const post=blog.posts.find(p=>p.slug===source.slug);assert(post)
     assert.equal(post.title,source.title);assert.equal(post.editorialNumber,source.number)
     assert.equal(prose(post.content),prose(source.approvedText),source.slug)
-    assert.equal(post.canonicalPath,'/'+source.slug);assert.equal(post.publishedAt,"2026-11-23");assert.equal(post.updatedAt,undefined)
+    assert.equal(post.canonicalPath,'/blog/'+source.slug);assert.equal(post.publishedAt,"2026-11-23");assert.equal(post.updatedAt,undefined)
     assert(!post.content.includes('INSERTAR AQUÍ'));assert(!post.content.includes('Ver especificaciones'))
     assert(blog.categoryForPost(post));assert(blog.postMetadata(post).description.length>0)
   }
@@ -41,7 +41,7 @@ test('article 55 renders both approved tables with their exact values and refere
   assert.equal((html.match(/<table>/g)||[]).length,2)
   assert.equal((html.match(/scope="col"/g)||[]).length,5)
   assert.equal((html.match(/scope="row"/g)||[]).length,7)
-  for(const href of ['/como-definir-un-proyecto-de-uniformes-corporativos','/blog/por-que-destinen-los-uniformes'])assert(html.includes('href="'+href+'"'))
+  for(const href of ['/blog/como-definir-un-proyecto-de-uniformes-corporativos','/blog/por-que-destinen-los-uniformes'])assert(html.includes('href="'+href+'"'))
 })
 test('Markdown table support is opt-in and does not reinterpret existing articles',()=>{
   const markdown='| A | B |\n|---|---|\n| Uno | Dos |'
@@ -63,7 +63,7 @@ test('article 56 retains the opening anecdote, four-row colorfastness table and 
   assert.equal((html.match(/<table>/g)||[]).length,1)
   assert.equal((html.match(/scope="col"/g)||[]).length,2)
   assert.equal((html.match(/scope="row"/g)||[]).length,4)
-  for(const href of ['/como-definir-un-proyecto-de-uniformes-corporativos','/blog/por-que-encogen-las-telas'])assert(html.includes('href="'+href+'"'))
+  for(const href of ['/blog/como-definir-un-proyecto-de-uniformes-corporativos','/blog/por-que-encogen-las-telas'])assert(html.includes('href="'+href+'"'))
 })
 test('articles 54–56 use their approved lossless WebP images in covers and social metadata',()=>{
   const files=[

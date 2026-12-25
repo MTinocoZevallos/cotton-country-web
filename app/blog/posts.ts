@@ -7,7 +7,7 @@ export type Post = {
   content: string
   publishedAt?: string
   updatedAt?: string
-  canonicalPath?: `/${string}`
+  canonicalPath: `/blog/${string}`
 }
 
 export const posts: Post[] = [
@@ -15,7 +15,7 @@ export const posts: Post[] = [
     slug: "el-algodon-se-caso-con-el-poliester-en-oxford",
     title: "El algodón se casó con el poliéster en Oxford",
     excerpt: "Si alguna vez usó una camisa como uniforme entonces debe haber usado una camisa en tela oxford, con algún bordado en manga corta o manga larga pero conoce la…",
-    canonicalPath: "/el-algodon-se-caso-con-el-poliester-en-oxford",
+    canonicalPath: "/blog/el-algodon-se-caso-con-el-poliester-en-oxford",
     content: `
 Si alguna vez usó una [camisa](/es-mejor-elegir-a-un-proveedor-de-uniformes-con-taller-o-sin-taller) como uniforme entonces debe haber usado una camisa en tela oxford, con algún bordado en manga corta o manga larga pero conoce la historia? pues aquí se la contamos.
 
@@ -40,7 +40,7 @@ Es así que esta unión, esta mezcla dió vida a algo superior, algo mejor y que
     slug: "dime-que-uniforme-usas-y-te-dire-cuanto-te-quieren",
     title: "Dime que uniforme usas y te diré cuánto te quieren",
     excerpt: "Fue en los inicios de esta aventura empresarial que recogimos opiniones sobre los uniformes y conversando con un gerente de una empresa líder en su rubro me dijo…",
-    canonicalPath: "/dime-que-uniforme-usas-y-te-dire-cuanto-te-quieren",
+    canonicalPath: "/blog/dime-que-uniforme-usas-y-te-dire-cuanto-te-quieren",
     content: `
 Fue en los inicios de esta aventura empresarial que recogimos opiniones sobre los [uniformes](/por-que-comprar-uniformes-de-trabajo-para-mis-empleados) y conversando con un gerente de una empresa líder en su rubro me dijo que el uniforme era un tema más social para que la gente se ponga algo, esto realmente nos impactó y fue así como empezamos la búsqueda de los valores perdidos del uniforme.
 
@@ -67,7 +67,7 @@ Entonces cuando tomas en serio un tema tan secundario como lo son los uniformes 
     slug: "es-mejor-elegir-a-un-proveedor-de-uniformes-con-taller-o-sin-taller",
     title: "¿Es mejor elegir un proveedor de uniformes con taller o sin taller?",
     excerpt: "Hemos escuchado muchas veces por parte de compradores que un proveedor de ropa de trabajo es mejor cuando tiene taller propio ya que esto le da “más” control…",
-    canonicalPath: "/es-mejor-elegir-a-un-proveedor-de-uniformes-con-taller-o-sin-taller",
+    canonicalPath: "/blog/es-mejor-elegir-a-un-proveedor-de-uniformes-con-taller-o-sin-taller",
     content: `
 Hemos escuchado muchas veces por parte de compradores que un proveedor de ropa de trabajo es mejor cuando tiene taller propio ya que esto le da “más” control sobre su producción. ¿Pero es esto realmente así? A continuación te brindamos algunos puntos a considerar:
 
@@ -106,7 +106,7 @@ El control no es inherente a la propiedad del taller o de la cantidad de máquin
     slug: "5-tipos-de-tejidos-inteligentes",
     title: "5 tipos de tejidos inteligentes",
     excerpt: "Hablar de tejidos inteligentes es una forma de llamar a los resultados de aplicar I&D en la elaboración de soluciones textiles para diferentes necesidades e…",
-    canonicalPath: "/5-tipos-de-tejidos-inteligentes",
+    canonicalPath: "/blog/5-tipos-de-tejidos-inteligentes",
     content: `
 Hablar de tejidos inteligentes es una forma de llamar a los resultados de aplicar I&D en la elaboración de soluciones textiles para diferentes necesidades e industrias que van desde la salud hasta la espacial.
 
@@ -133,7 +133,7 @@ Esperamos haber contribuido con tu conocimiento de la industria, ¡muy pronto vo
     slug: "estafas-textiles-no-seas-victima-de-la-falta-de-informacion",
     title: "¿Estafas Textiles? No seas víctima de la falta de información",
     excerpt: "Si eres un comprador de uniformes, material textil publicitario o prendas de bioseguridad estoy seguro que más de una vez has renegado, te has sentido confundido…",
-    canonicalPath: "/estafas-textiles-no-seas-victima-de-la-falta-de-informacion",
+    canonicalPath: "/blog/estafas-textiles-no-seas-victima-de-la-falta-de-informacion",
     content: `
 Si eres un comprador de uniformes, material textil publicitario o prendas de bioseguridad estoy seguro que más de una vez has renegado, te has sentido confundido y has desconfiado de lo que dice un vendedor y en el peor de los casos te han entregado algo totalmente lejano de lo esperado.
 
@@ -156,7 +156,7 @@ Es por esta razón que la adecuada [elección de un proveedor](/3-consejos-para-
     slug: "mascarillas-y-covid-19",
     title: "La mejor de las mascarillas contra el covid-19",
     excerpt: "Desde el inicio del estado de emergencia muchas cosas sucedieron en nuestro país y muchas más en la industria textil, el uso de mascarillas se volvió…",
-    canonicalPath: "/mascarillas-y-covid-19",
+    canonicalPath: "/blog/mascarillas-y-covid-19",
     content: `
 Desde el inicio del estado de emergencia muchas cosas sucedieron en nuestro país y muchas más en la industria textil, el uso de mascarillas se volvió indispensable y obligatorio para todos nosotros.
 
@@ -187,7 +187,7 @@ Cuando compras una [mascarilla de tela](/por-que-usar-mascarillas-reutilizables-
     slug: "materiales-textiles-inteligentes-segun-el-tipo-de-uniformes",
     title: "Materiales textiles inteligentes según el tipo de uniformes",
     excerpt: "Confeccionar un uniforme es más que solo diseñar, cortar y coser una prenda que tenga los colores de la empresa. Cada uniforme, dependiendo del sector en el que…",
-    canonicalPath: "/materiales-textiles-inteligentes-segun-el-tipo-de-uniformes",
+    canonicalPath: "/blog/materiales-textiles-inteligentes-segun-el-tipo-de-uniformes",
     content: `
 Confeccionar un uniforme es más que solo diseñar, cortar y coser una prenda que tenga los colores de la empresa. Cada uniforme, dependiendo del sector en el que se usará tiene sus propias necesidades. Y es en este contexto que surgen los [materiales textiles inteligentes](/5-tipos-de-tejidos-inteligentes), con la finalidad de que las prendas tengan las características necesarias, según las tareas de quienes las porten. Por ejemplo, está el caso del uso de telas antifluidos tan importantes en el sector salud.
 
@@ -222,7 +222,7 @@ Ahora que conoces las diferentes telas inteligentes que se usan en la confecció
     slug: "por-que-comprar-uniformes-de-trabajo-para-mis-empleados",
     title: "Porque comprar uniformes de trabajo para mis empleados",
     excerpt: "Comprar uniformes de trabajo es una inversión que no se debe subestimar. Después de todo, ofrece muchos beneficios a una empresa, por ejemplo, contribuye a crear…",
-    canonicalPath: "/por-que-comprar-uniformes-de-trabajo-para-mis-empleados",
+    canonicalPath: "/blog/por-que-comprar-uniformes-de-trabajo-para-mis-empleados",
     content: `
 Comprar uniformes de trabajo es una inversión que no se debe subestimar. Después de todo, ofrece muchos beneficios a una empresa, por ejemplo, contribuye a crear su [imagen de marca](/dime-que-uniforme-usas-y-te-dire-cuanto-te-quieren). Pero esto no es todo, también hace que el público con el que sus empleados interactúen los pueda reconocer como parte de su organización. Aquí le proporcionamos tres razones por las que debería comprar uniformes de trabajo para sus trabajadores.
 
@@ -251,7 +251,7 @@ Como se ha podido notar, existen grandes beneficios de dotar de uniformes a su e
     slug: "uniformes-de-chef-que-tela-elegir",
     title: "Uniformes de Chef, que tela elegir?",
     excerpt: "Los uniformes de chef, o los uniformes de cocina en general, no solo se deben llevar por un fin estético o para representar la imagen de la marca o restaurante,…",
-    canonicalPath: "/uniformes-de-chef-que-tela-elegir",
+    canonicalPath: "/blog/uniformes-de-chef-que-tela-elegir",
     content: `
 Los uniformes de chef, o los uniformes de cocina en general, no solo se deben llevar por un fin estético o para representar la imagen de la marca o restaurante, sino que también deben ofrecer protección a los trabajadores, quienes están expuestos a las brasas de las cocinas, salpicaduras o derramamiento de aceite, entre otras sustancias.
 
@@ -300,7 +300,7 @@ Respecto a las telas que se usan para la confección de uniformes de chef, en el
     slug: "que-caracteristicas-deben-tener-los-uniformes-de-seguridad-industrial",
     title: "¿Qué características deben tener los uniformes de seguridad industrial?",
     excerpt: "Los uniformes de seguridad industrial protegen a este grupo de trabajadores de los riesgos a los que se exponen durante el desempeño de sus funciones. Es por…",
-    canonicalPath: "/que-caracteristicas-deben-tener-los-uniformes-de-seguridad-industrial",
+    canonicalPath: "/blog/que-caracteristicas-deben-tener-los-uniformes-de-seguridad-industrial",
     content: `
 Los uniformes de seguridad industrial protegen a este grupo de [trabajadores](/perumin-2023) de los riesgos a los que se exponen durante el desempeño de sus funciones. Es por esta razón que debemos tener sumo cuidado al momento de dotarnos de este tipo de indumentaria, ya que no solo es necesario que cuente con los accesorios esenciales, sino que también debe comprender prendas confeccionadas con diversas tecnologías ([textiles inteligentes](/5-tipos-de-tejidos-inteligentes)) con la finalidad de que protejan realmente a los trabajadores.
 
@@ -347,7 +347,7 @@ En la industria se está expuesto a la salpicadura de diferentes líquidos dañi
     slug: "el-uniforme-de-farmacia",
     title: "El uniforme de farmacia",
     excerpt: "Cuando se acude a una farmacia, estamos acostumbrados a que nos reciba un profesional uniformado con su clásica bata blanca. No obstante, ¿es la bata blanca…",
-    canonicalPath: "/el-uniforme-de-farmacia",
+    canonicalPath: "/blog/el-uniforme-de-farmacia",
     content: `
 Cuando se acude a una farmacia, estamos acostumbrados a que nos reciba un profesional uniformado con su clásica bata blanca. No obstante, ¿es la bata blanca parte del uniforme de farmacia oficial? En esta publicación hablaremos acerca de este tipo de ropa sanitaria, sus características y los beneficios que ofrece a su marca que sus farmacéuticos porten uniformes.
 
@@ -392,7 +392,7 @@ Este tipo de uniforme cuenta con bolsillos que facilitan el almacenamiento de ma
     slug: "por-que-usar-mascarillas-reutilizables-lavables",
     title: "Porque utilizar mascarillas reutilizables lavables",
     excerpt: "A causa de la pandemia ocasionada por el coronavirus, en todo el mundo, ya no podemos salir de casa sin el uso de nuestra mascarilla cubre bocas. Al inicio de la…",
-    canonicalPath: "/por-que-usar-mascarillas-reutilizables-lavables",
+    canonicalPath: "/blog/por-que-usar-mascarillas-reutilizables-lavables",
     content: `
 A causa de la pandemia ocasionada por el coronavirus, en todo el mundo, ya no podemos salir de casa sin el uso de nuestra mascarilla cubre bocas. Al inicio de la pandemia las farmacias y boticas agotaron su stock de mascarillas quirúrgicas desechables rápidamente y con el tiempo surgió la necesidad de contar con un nuevo tipo de cubrebocas: las [mascarillas reutilizables](/mascarillas-y-covid-19) lavables. Un producto que pudiera ser lavado luego de ser utilizado y que ofreciera el mismo nivel de protección que las famosas KN95.
 
@@ -427,7 +427,7 @@ En <a href="https://cottoncountry.com.pe/">Cotton</a><a href="https://cottoncoun
     slug: "cuales-son-las-caracteristicas-que-deben-tener-las-mascarillas-de-tela",
     title: "¿Cuáles son las características que deben tener las mascarillas de tela?",
     excerpt: "Debido a la escasez de mascarillas quirúrgicas y a la falta de conocimiento, de la población, para la correcta eliminación de este tipo de residuos, el MINSA…",
-    canonicalPath: "/cuales-son-las-caracteristicas-que-deben-tener-las-mascarillas-de-tela",
+    canonicalPath: "/blog/cuales-son-las-caracteristicas-que-deben-tener-las-mascarillas-de-tela",
     content: `
 Debido a la escasez de mascarillas quirúrgicas y a la falta de conocimiento, de la población, para la correcta eliminación de este tipo de residuos, el MINSA emitió una resolución ministerial en la que establece cuáles son las [especificaciones técnicas](/ntp-aplicada-en-mascarillas-reutilizables) que deben tener las [mascarillas de tela](/venta-de-mascarillas-en-lima-como-saber-que-mi-mascarilla-me-protege), mismas que trataremos en la presente publicación.
 
@@ -476,7 +476,7 @@ En Cotton Country contamos con las mascarillas de tela que necesita, nuestros mo
     slug: "venta-de-mascarillas-en-lima-como-saber-que-mi-mascarilla-me-protege",
     title: "Venta de mascarillas en Lima: ¿Cómo saber que mi mascarilla me protege?",
     excerpt: "La venta de mascarillas en Lima se han vuelto a disparar debido a la segunda ola de contagios de coronavirus; y ahora no solo podemos encontrar mascarillas KN95…",
-    canonicalPath: "/venta-de-mascarillas-en-lima-como-saber-que-mi-mascarilla-me-protege",
+    canonicalPath: "/blog/venta-de-mascarillas-en-lima-como-saber-que-mi-mascarilla-me-protege",
     content: `
 La venta de mascarillas en Lima se han vuelto a disparar debido a la segunda ola de contagios de coronavirus; y ahora no solo podemos encontrar mascarillas KN95 en diferentes establecimientos, sino también [mascarillas de tela reutilizables](/mascarillas-y-covid-19). Respecto a estas últimas, han surgido como una solución para reducir la contaminación que las primeras estaban ocasionando y ofrecen la protección que los ciudadanos de a pie necesitan en su día a día.
 
@@ -511,7 +511,7 @@ En Cotton Country contamos con mascarillas de tela, reutilizables, que cumplen c
     slug: "escudos-faciales-o-mascarillas-de-tela-cual-es-mas-efectivo",
     title: "Escudos faciales o mascarillas de tela ¿Cuál es más efectivo?",
     excerpt: "La pandemia ocasionada por el coronavirus nos ha hecho vivir una “nueva normalidad”, una en la que no podemos salir de casa sin llevar puesta nuestra mascarilla…",
-    canonicalPath: "/escudos-faciales-o-mascarillas-de-tela-cual-es-mas-efectivo",
+    canonicalPath: "/blog/escudos-faciales-o-mascarillas-de-tela-cual-es-mas-efectivo",
     content: `
 La pandemia ocasionada por el coronavirus nos ha hecho vivir una “nueva normalidad”, una en la que no podemos salir de casa sin llevar puesta nuestra mascarilla de tela o, en algunos casos, nuestro escudo facial. Es más, existen algunas personas que no salen a la calle sin llevar ambos implementos de bioseguridad. No obstante, ¿cuál de estos productos es más efectivo?  En esta publicación brindaremos la respuesta.
 
@@ -542,7 +542,7 @@ En Cotton Country contamos con las mascarillas de tela que necesita para protege
     slug: "como-cuidar-tu-mascarilla-de-tela-certificada",
     title: "¿Cómo cuidar tus mascarillas de tela certificada?",
     excerpt: "Con el tiempo, nos hemos dado cuenta de que para protegernos y no dañar el entorno en el que vivimos, debemos dejar el uso de mascarillas desechables solo a…",
-    canonicalPath: "/como-cuidar-tu-mascarilla-de-tela-certificada",
+    canonicalPath: "/blog/como-cuidar-tu-mascarilla-de-tela-certificada",
     content: `
 Con el tiempo, nos hemos dado cuenta de que para protegernos y no dañar el entorno en el que vivimos, debemos dejar el uso de mascarillas desechables solo a profesionales de la salud; y, en su lugar, usar una [mascarilla de tela](/por-que-usar-mascarillas-reutilizables-lavables) certificada. Y es que, después de todo, el MINSA emitió meses atrás una Resolución Ministerial que ha permitido estandarizar la confección de estos productos, para que así puedan ofrecer al usuario la protección que necesita, para salir a la calle.
 
@@ -573,7 +573,7 @@ El almacenamiento de las mascarillas debe hacerse tras lavarlas y dejarlas secar
     slug: "mascarillas-y-covid-19-segunda-ola",
     title: "Mascarillas y Covid-19",
     excerpt: "La llegada de la segunda ola ha generado problemas en los mercados, el abastecimiento de muchas industrias se ha encarecido y la industria textil-confecciones no…",
-    canonicalPath: "/mascarillas-y-covid-19-segunda-ola",
+    canonicalPath: "/blog/mascarillas-y-covid-19-segunda-ola",
     content: `
 La llegada de la segunda ola ha generado problemas en los mercados, el abastecimiento de muchas industrias se ha encarecido y la industria textil-confecciones no es la excepción. Esto debe ser tomado en cuenta para las compras y abastecimiento b2b de industrias con alto número de colaboradores en puestos operativos.
 
@@ -594,7 +594,7 @@ Si te gusta estar bien informado te recomendamos REENVIAR. ¡A otros también le
     slug: "empaques-sostenibles-y-bioseguridad-en-el-transporte-de-prendas",
     title: "Empaques sostenibles y bioseguridad en el transporte de prendas",
     excerpt: "En medio de la crisis por el coronavirus, el empaquetado de los productos ha cobrado un papel relevante. Después de todo es esencial la asepsia del empaquetado…",
-    canonicalPath: "/empaques-sostenibles-y-bioseguridad-en-el-transporte-de-prendas",
+    canonicalPath: "/blog/empaques-sostenibles-y-bioseguridad-en-el-transporte-de-prendas",
     content: `
 En medio de la crisis por el coronavirus, el empaquetado de los productos ha cobrado un papel relevante. Después de todo es esencial la asepsia del empaquetado para prevenir la propagación del virus. Pero no es solo que se fabrique un empaque antibacterial o antimicrobiano, sino que este también forme parte de la economía circular, es decir que pueda ser reciclado y reutilizado.
 
@@ -625,7 +625,7 @@ El objetivo anterior no parece tan lejano; ya que, por ejemplo, en países como 
     slug: "ntp-aplicada-en-mascarillas-reutilizables",
     title: "NTP aplicada en mascarillas reutilizables",
     excerpt: "En medio de la pandemia ocasionada por el coronavirus, en Perú, el INACAL, entidad que promueve y desarrolla la calidad en las industrias productivas en general,…",
-    canonicalPath: "/ntp-aplicada-en-mascarillas-reutilizables",
+    canonicalPath: "/blog/ntp-aplicada-en-mascarillas-reutilizables",
     content: `
 En medio de la pandemia ocasionada por el coronavirus, en Perú, el INACAL, entidad que promueve y desarrolla la calidad en las industrias productivas en general, aceleró sus procesos para la creación de normas técnicas que permitieran la [fabricación](/procesos-de-confeccion-seguros) de mascarillas reutilizables en territorio peruano.
 
@@ -672,7 +672,7 @@ Ahora que conoces más sobre la normas técnicas y las que aplican para la fabri
     slug: "procesos-de-confeccion-seguros",
     title: "Procesos de confección seguros",
     excerpt: "La segunda ola ha llegado y ahora, más que nunca, no debemos bajar la guardia, sino seguir manteniendo los protocolos de bioseguridad para prevenir más…",
-    canonicalPath: "/procesos-de-confeccion-seguros",
+    canonicalPath: "/blog/procesos-de-confeccion-seguros",
     content: `
 La segunda ola ha llegado y ahora, más que nunca, no debemos bajar la guardia, sino seguir manteniendo los protocolos de bioseguridad para prevenir más contagios. Estos protocolos no son ajenos al sector textil, por eso, hoy queremos hablarte sobre procesos de confección seguros. Y para ello nos basaremos en el documento publicado por PRODUCE, sobre la operación en el proceso productivo, los cuales pueden ser revisados al detalle en el<a href="https://cdn.www.gob.pe/uploads/document/file/687501/Produce_-_Protocolo_Textil.pdf"> </a><a href="https://cdn.www.gob.pe/uploads/document/file/687501/Produce_-_Protocolo_Textil.pdf">siguiente enlace</a>.
 
@@ -711,7 +711,7 @@ Es indispensable, que la compañía cuente con un PLAN PARA LA VIGILANCIA Y CONT
     slug: "delivery-aliado-de-la-industria-textil-confecciones",
     title: "Delivery, aliado de la industria textil confecciones",
     excerpt: "La pandemia del covid-19 ha hecho que muchos sectores tengan que reinventarse total o parcialmente. Por ejemplo, en la industria textil confecciones muchos…",
-    canonicalPath: "/delivery-aliado-de-la-industria-textil-confecciones",
+    canonicalPath: "/blog/delivery-aliado-de-la-industria-textil-confecciones",
     content: `
 La pandemia del covid-19 ha hecho que muchos sectores tengan que reinventarse total o parcialmente. Por ejemplo, en la industria textil confecciones muchos locales tuvieron que cerrar por las estrictas medidas de la cuarentena; y en este contexto tuvieron que encontrar una nueva forma de vender sus prendas y hacerlas llegar a sus clientes B2B o a sus consumidores finales: el delivery.
 
@@ -740,7 +740,7 @@ Por ejemplo, en el caso de los protocolos compartidos por PRODUCE, antes de proc
     slug: "que-talla-eres-en-peru",
     title: "¿Qué talla eres?",
     excerpt: "Hasta hace algunos años, cuando se mandaba hacer uniformes de colegio se quería vestir a todo el personal de una empresa, la costurera o el sastre venían a las…",
-    canonicalPath: "/que-talla-eres-en-peru",
+    canonicalPath: "/blog/que-talla-eres-en-peru",
     content: `
 Hasta hace algunos años, cuando se mandaba hacer <a href="https://cottoncountry.com.pe/uniformes/">uniformes</a> de colegio se quería vestir a todo el personal de una empresa, la costurera o el sastre venían a las oficinas o a la escuela y les tomaban medidas a todos. Lo mismo sucedía si queríamos comprar ropa para una ocasión especial, como podía ser un matrimonio, un bautizo, un cumpleaños etc.
 
@@ -767,7 +767,7 @@ Lo ideal es que nos sintamos cómodos con la prenda, e incluso de preferencia qu
     slug: "el-problema-de-las-tallas",
     title: "El problema de las tallas",
     excerpt: "Si algunas vez, al ir a comprar ropa te preguntaron ¿qué talla eres?, seguramente tu respuesta fue: “Soy talla S, M, etc.”, pero ¿esta es realmente tu talla? Lo…",
-    canonicalPath: "/el-problema-de-las-tallas",
+    canonicalPath: "/blog/el-problema-de-las-tallas",
     content: `
 Si algunas vez, al ir a comprar ropa te preguntaron ¿qué talla eres?, seguramente tu respuesta fue: “Soy talla S, M, etc.”, pero ¿esta es realmente tu talla? Lo cierto es que esta, como tantas otras verdades, es una verdad relativa y aquí te contamos por qué.
 
@@ -806,7 +806,7 @@ No dudamos en que esta tendencia se consolidará más pronto de lo que pensamos 
     slug: "ntp-para-la-designacion-de-tallas",
     title: "NTP para la designación de tallas",
     excerpt: "En noviembre pasado el Instituto Nacional de la Calidad (INACAL) publicó otra norma técnica la NTP-ISO 8559-2 2020 la cual busca normalizar la adecuada…",
-    canonicalPath: "/ntp-para-la-designacion-de-tallas",
+    canonicalPath: "/blog/ntp-para-la-designacion-de-tallas",
     content: `
 En noviembre pasado el Instituto Nacional de la Calidad (INACAL) publicó otra norma técnica la NTP-ISO 8559-2 2020 la cual busca normalizar la adecuada designación de tallas para las marcas y los confeccionistas.
 
@@ -831,7 +831,7 @@ Esperamos que el efecto de la norma se vea reflejado en el bienestar de los usua
     slug: "la-talla-peruana",
     title: "La talla peruana",
     excerpt: "¿Los peruanos somos altos o somos bajos? Pues eso depende de contra quién nos comparamos, pero como compararnos con otros no es lo ideal, entonces es preciso…",
-    canonicalPath: "/la-talla-peruana",
+    canonicalPath: "/blog/la-talla-peruana",
     content: `
 ¿Los peruanos somos altos o somos bajos? Pues eso depende de contra quién nos comparamos, pero como compararnos con otros no es lo ideal, entonces es preciso saber cuál es la talla peruana.
 
@@ -854,7 +854,7 @@ Por nuestro lado, en Cotton Country trabajamos para brindar soluciones que mejor
     slug: "medalla-de-oro-en-uniformes",
     title: "Medalla de oro en uniformes",
     excerpt: "Hace algunos años pudimos apreciar en las olimpiadas de Río una tendencia a transmitir identidad; así como a potenciar la imagen de los deportistas a través de…",
-    canonicalPath: "/medalla-de-oro-en-uniformes",
+    canonicalPath: "/blog/medalla-de-oro-en-uniformes",
     content: `
 Hace algunos años pudimos apreciar en las olimpiadas de Río una tendencia a transmitir identidad; así como a potenciar la imagen de los deportistas a través de los uniformes. Y es que este es tanto una herramienta de identidad como de marketing.
 
@@ -891,7 +891,7 @@ El diseño es una oportunidad aún no muy explorada por los equipos de marketing
     slug: "los-uniformes-un-problema-olimpico",
     title: "Los uniformes: un problema olímpico",
     excerpt: "Los uniformes cumplen una función, por ello deben ser funcionales en su diseño para que la estética no sea privilegiada sobre la comodidad, lo cual influye…",
-    canonicalPath: "/los-uniformes-un-problema-olimpico",
+    canonicalPath: "/blog/los-uniformes-un-problema-olimpico",
     content: `
 Los uniformes cumplen una función, por ello deben ser funcionales en su diseño para que la estética no sea privilegiada sobre la comodidad, lo cual influye directamente sobre el desempeño del colaborador o el rendimiento de un deportista.
 
@@ -930,7 +930,7 @@ Esta historia en particular nos llena de emoción, ya que rompe con los viejos p
     slug: "disenador-a-sus-disenos",
     title: "Diseñador a sus diseños",
     excerpt: "Allá por el 2014, cuando iniciamos este proyecto, pudimos observar una tendencia entre las empresas; la cual consistía en salir de lo cotidiano al momento de…",
-    canonicalPath: "/disenador-a-sus-disenos",
+    canonicalPath: "/blog/disenador-a-sus-disenos",
     content: `
 Allá por el 2014, cuando iniciamos este proyecto, pudimos observar una tendencia entre las empresas; la cual consistía en salir de lo cotidiano al momento de elegir los diseños de sus uniformes. Así, se buscaba ir más allá de la clásica camisa oxford con logo bordado para pasar a conceptos más creativos, en donde el uniforme fuera capaz de reflejar la identidad de la marca a través del color, los detalles de la costura, el corte, etc.
 
@@ -959,7 +959,7 @@ El diseño es el resultado de un proceso que se convierte en una herramienta pod
     slug: "3-consejos-para-compradores-de-textiles-b2b",
     title: "3 Consejos para compradores textiles B2B",
     excerpt: "El área de compras y el procurement son claves en toda empresa, puesto que gestionan el presupuesto de las adquisiciones y, los uniformes son, en muchos casos…",
-    canonicalPath: "/3-consejos-para-compradores-de-textiles-b2b",
+    canonicalPath: "/blog/3-consejos-para-compradores-de-textiles-b2b",
     content: `
 El área de compras y el procurement son claves en toda empresa, puesto que gestionan el presupuesto de las adquisiciones y, los uniformes son, en muchos casos considerados compras clave para las organizaciones.
 
@@ -990,7 +990,7 @@ En el Perú no solo existe un mercado para la compra y venta de uniformes y pren
     slug: "el-futuro-de-la-industria-textil-y-de-confecciones",
     title: "El futuro de la industria Textil y de Confecciones",
     excerpt: "A diferencia de lo que muchos creen, el futuro sí es previsible, y hoy en día lo es aún más, ya que todo, o mejor dicho casi todo dato, es registrado y…",
-    canonicalPath: "/el-futuro-de-la-industria-textil-y-de-confecciones",
+    canonicalPath: "/blog/el-futuro-de-la-industria-textil-y-de-confecciones",
     content: `
 A diferencia de lo que muchos creen, el futuro sí es previsible, y hoy en día lo es aún más, ya que todo, o mejor dicho casi todo dato, es registrado y analizado. Datos de navegación en plataformas, datos de transacciones, datos de cámaras y micrófonos, datos de movimiento, ¡datos… datos… datos!
 
@@ -1033,7 +1033,7 @@ Los cambios geopolíticos son ya una realidad y esto afecta a los mercados, gene
     slug: "logistica-y-abastecimiento-textil-2022",
     title: "Logística y Abastecimiento Textil 2022",
     excerpt: "Si eres un comprador de uniformes, material textil publicitario o ropa de trabajo tienes que leer esto de cara a las dificultades en tus compras textiles en el…",
-    canonicalPath: "/logistica-y-abastecimiento-textil-2022",
+    canonicalPath: "/blog/logistica-y-abastecimiento-textil-2022",
     content: `
 Si eres un comprador de uniformes, material textil publicitario o ropa de trabajo tienes que leer esto de cara a las dificultades en tus compras textiles en el 2022.
 
@@ -1082,7 +1082,7 @@ Esperamos que todo esto te haya servido para que puedas planificar tus adquisici
     slug: "que-significa-tallas-completas-en-ropa",
     title: "¿Qué significa tallas completas en ropa?",
     excerpt: "El término es conocido sobre todo en el segmento de uniformes, cuando los compradores buscan uniformes no muy ceñidos o que abarquen la mayor cantidad de…",
-    canonicalPath: "/que-significa-tallas-completas-en-ropa",
+    canonicalPath: "/blog/que-significa-tallas-completas-en-ropa",
     content: `
 El término es conocido sobre todo en el segmento de uniformes, cuando los compradores buscan uniformes no muy ceñidos o que abarquen la mayor cantidad de [biotipo](/la-talla-peruana)s, lo cual es muy común en los trabajos; sin embargo, las definiciones sobre las tallas completas son variadas y no muy precisas por lo que decidimos consultar a un experto en lo que se llama patronaje (que es la técnica para elaborar los moldes de las prendas en función a medidas corporales o a [tablas de medidas](/ntp-para-la-designacion-de-tallas)).
 
@@ -1127,7 +1127,7 @@ Es por eso, que es más conveniente a las empresas chicas elaborar sus moldes de
     slug: "guia-de-tallas-online",
     title: "Guía de tallas Online",
     excerpt: "Este año se muestra retador y eso nos motiva, pues hay mucho qué hacer en la industria textil-confecciones. Dentro de los muchos proyectos e ideas innovadoras…",
-    canonicalPath: "/guia-de-tallas-online",
+    canonicalPath: "/blog/guia-de-tallas-online",
     content: `
 Este año se muestra retador y eso nos motiva, pues hay mucho qué hacer en la industria textil-confecciones. Dentro de los muchos proyectos e ideas innovadoras que hemos trabajado, el tema de las tallas es el que más nos fascina, pues es todo un reto y a la vez una oportunidad.
 
@@ -1150,7 +1150,7 @@ Tenemos el compromiso con la innovación y la mejora continua, lo cual nos impul
     slug: "una-breve-historia-del-algodon",
     title: "Una breve historia del algodón",
     excerpt: "La fibra milenaria ha estado más que presente no solo en el mundo de la confección, sino en el de la Historia Universal. Y es que, diferentes vestigios…",
-    canonicalPath: "/una-breve-historia-del-algodon",
+    canonicalPath: "/blog/una-breve-historia-del-algodon",
     content: `
 La fibra milenaria ha estado más que presente no solo en el mundo de la confección, sino en el de la Historia Universal. Y es que, diferentes vestigios arqueológicos nos muestran la presencia de tejidos con impresiones que datan del 7500 a.C. en Siria, 1750 en la India y 2500 a.C. en Perú según el museo amano, aunque últimos hallazgos y literatura indican que el tiempo más preciso es de por lo menos 6000 años atrás desde que se ha domesticado esta fibra.
 
@@ -1179,7 +1179,7 @@ Hoy en día, existen empresas peruanas que son ejemplo y símbolo del potencial 
     slug: "el-ano-del-algodon-2022",
     title: "Dia Mundial del Algodón 2022",
     excerpt: "Como les contamos en nuestro anterior post este próximo 7 de octubre se celebrará el día mundial del algodón según la Naciones Unidas y aquí en Perú lo esperamos…",
-    canonicalPath: "/el-ano-del-algodon-2022",
+    canonicalPath: "/blog/el-ano-del-algodon-2022",
     content: `
 Como les contamos en nuestro anterior post este próximo 7 de octubre se celebrará el día mundial del algodón según la Naciones Unidas y aquí en Perú lo esperamos con mucha entusiasmo pues nuestro algodón Pima cumple 100 años también de su llegada a tierras norteñas y para ello decidimos buscar a el Dr. James M. Vreeland Jr. quien además de ser Antropólogo y fundador de Naturtex es autor de muchas investigaciones sobre la [fibra más antigua](/una-breve-historia-del-algodon) y conocida del mundo aquí en Perú.
 
@@ -1218,7 +1218,7 @@ Regresaremos con más detalles de la entrevista en nuestras próximas publicacio
     slug: "tallas-completas-en-peru",
     title: "Tallas completas en Perú",
     excerpt: "Las tallas en el Perú son un reto verdadero el cual las empresas peruanas y confeccionistas ya sea de uniformes así como de marcas, retailers y demás se…",
-    canonicalPath: "/tallas-completas-en-peru",
+    canonicalPath: "/blog/tallas-completas-en-peru",
     content: `
 Las tallas en el Perú son un reto verdadero el cual las empresas peruanas y confeccionistas ya sea de uniformes así como de marcas, retailers y demás se enfrentan. Las empresas de uniformes comprenden esto mucho mejor pues en el ambiente laboral se presenta todo tipo de biotipos lo cual es un verdadero desafío a la hora de uniformar.
 
@@ -1241,7 +1241,7 @@ Queremos conocer tu opinión sobre nuestro contenido y/o sugerencia de más info
     slug: "las-tallas-completas-segun-una-ia",
     title: "Las tallas completas según una IA.",
     excerpt: "No hace mucho se lanzó la plataforma de OpenAI llamada ChatGPT y no pudimos resistir el preguntarle sobre las tallas completas, esto fue lo que nos respondió:…",
-    canonicalPath: "/las-tallas-completas-segun-una-ia",
+    canonicalPath: "/blog/las-tallas-completas-segun-una-ia",
     content: `
 No hace mucho se lanzó la plataforma de OpenAI llamada ChatGPT y no pudimos resistir el preguntarle sobre las [tallas completas](/que-significa-tallas-completas-en-ropa), esto fue lo que nos respondió:
 
@@ -1272,7 +1272,7 @@ Es importante tener en cuenta que las tallas estándar pueden no ajustarse perfe
     slug: "como-elegir-el-uniforme-perfecto-para-tu-negocio-segun-chatgpt",
     title: "Cómo elegir el uniforme perfecto para tu negocio (según ChatGPT)",
     excerpt: "Nos adentramos cada vez más a la 4ta revolución industrial y esta vez le pedimos a ChatGPT que nos de algunas recomendaciones para elegir el uniforme adecuado…",
-    canonicalPath: "/como-elegir-el-uniforme-perfecto-para-tu-negocio-segun-chatgpt",
+    canonicalPath: "/blog/como-elegir-el-uniforme-perfecto-para-tu-negocio-segun-chatgpt",
     content: `
 Nos adentramos cada vez más a la 4ta revolución industrial y esta vez le pedimos a ChatGPT que nos de algunas recomendaciones para elegir el uniforme adecuado para nuestro negocio. Esto fue lo que nos respondió:
 
@@ -1311,7 +1311,7 @@ Elegir el uniforme adecuado para tu negocio no es fácil, pero tomando en cuenta
     slug: "una-ia-nos-da-tablas-de-medida-para-el-mercado-peruano",
     title: "Una IA nos da tablas de medida para el mercado peruano",
     excerpt: "La increíble herramienta de OpenAI nos da más respuestas sobre temas complejos en la industria textil, esta vez le pedimos información sobre las medidas…",
-    canonicalPath: "/una-ia-nos-da-tablas-de-medida-para-el-mercado-peruano",
+    canonicalPath: "/blog/una-ia-nos-da-tablas-de-medida-para-el-mercado-peruano",
     content: `
 La increíble herramienta de OpenAI nos da más respuestas sobre temas complejos en la industria textil, esta vez le pedimos información sobre las [medidas corporales](/la-talla-peruana). Esto fue lo que nos respondió:
 
@@ -1420,7 +1420,7 @@ Sin duda nos aterra todo lo que la inteligencia artificial puede hacer hoy lo cu
     slug: "uniformes-de-guerra",
     title: "Uniformes de Guerra",
     excerpt: "No es el primero ni será el último de los conflictos pero La Guerra siempre ha estado presente y los uniformes con ella. En realidad el uniforme tiene su origen…",
-    canonicalPath: "/uniformes-de-guerra",
+    canonicalPath: "/blog/uniformes-de-guerra",
     content: `
 No es el primero ni será el último de los conflictos pero La Guerra siempre ha estado presente y los uniformes con ella. En realidad el uniforme tiene su origen en la guerra y para entenderlo mejor iremos a los registros más antiguos de nuestra civilización hace 4500 años a.c. aproximadamente en Sumeria.
 
@@ -1447,7 +1447,7 @@ Los uniformes cuyo origen es netamente militar nos muestran la necesidad de alin
     slug: "un-tejido-llamado-gaza",
     title: "Una tejido llamada Gaza",
     excerpt: "Este tejido lleva el nombre de la tierra donde fue creado y es que en los albores del siglo XIII en Palestina se fabricaba mucho este tejido cuyas cualidades son…",
-    canonicalPath: "/un-tejido-llamado-gaza",
+    canonicalPath: "/blog/un-tejido-llamado-gaza",
     content: `
 Este tejido lleva el nombre de la tierra donde fue creado y es que en los albores del siglo XIII en Palestina se fabricaba mucho este tejido cuyas cualidades son reconocidas hasta el día de hoy.
 
@@ -1470,7 +1470,7 @@ Si bien no son tejidos recomendados para uso diario y uniformes hoy en día much
     slug: "perumin-2023",
     title: "Perumin 2023",
     excerpt: "Este año se realizó en Arequipa la edición número 36 de Perumin, la feria más importante del país por la relevancia económica de esta industria en la economía…",
-    canonicalPath: "/perumin-2023",
+    canonicalPath: "/blog/perumin-2023",
     content: `
 Este año se realizó en Arequipa la edición número 36 de Perumin, la feria más importante del país por la relevancia económica de esta industria en la economía peruana.
 
@@ -1493,7 +1493,7 @@ Es un hecho que fue un éxito el que lo mejor de 2 industrias se junten para mos
     slug: "como-elegir-la-prenda-de-invierno-ideal-segun-tu-rubro-empresarial",
     title: "Cómo Elegir la Prenda de Invierno Ideal Según Tu Rubro Empresarial",
     excerpt: "El invierno trae consigo la necesidad de ajustar nuestro vestuario para mantenernos cálidos y cómodos. Sin embargo, la elección de la prenda adecuada no solo…",
-    canonicalPath: "/como-elegir-la-prenda-de-invierno-ideal-segun-tu-rubro-empresarial",
+    canonicalPath: "/blog/como-elegir-la-prenda-de-invierno-ideal-segun-tu-rubro-empresarial",
     content: `
 El invierno trae consigo la necesidad de ajustar nuestro vestuario para mantenernos cálidos y cómodos. Sin embargo, la elección de la prenda adecuada no solo depende del [clima](/el-fenomeno-del-nino-y-su-impacto-en-la-industria-textil), sino también del rubro empresarial en el que trabajamos. En este artículo, te ayudaremos a elegir la prenda de invierno perfecta para tu sector, ya sea que trabajes en un banco, en el sector automotriz o en cualquier otra industria. Además, optimizaremos este contenido para mejorar el SEO de tu blog.
 
@@ -1540,7 +1540,7 @@ Elegir la prenda de invierno adecuada según tu rubro empresarial es esencial pa
     slug: "compras-comerciales-vs-compras-industriales-por-que-fabricar-uniformes-a-pedido-es-la-mejor-opcion",
     title: "Compras Comerciales vs. Compras Industriales: ¿Por qué Fabricar Uniformes a Pedido es la Mejor Opción?",
     excerpt: "Cuando gestionas las compras para una empresa, te enfrentas a una variedad de decisiones importantes. Uno de los dilemas más comunes es elegir entre la compra de…",
-    canonicalPath: "/compras-comerciales-vs-compras-industriales-por-que-fabricar-uniformes-a-pedido-es-la-mejor-opcion",
+    canonicalPath: "/blog/compras-comerciales-vs-compras-industriales-por-que-fabricar-uniformes-a-pedido-es-la-mejor-opcion",
     content: `
 Cuando gestionas las compras para una empresa, te enfrentas a una variedad de decisiones importantes. Uno de los dilemas más comunes es elegir entre la compra de productos ya hechos (comerciales) o mandar a fabricar productos a pedido (industriales), especialmente cuando hablamos de uniformes para tu equipo.
 
@@ -1603,7 +1603,7 @@ La elección de los uniformes que usa tu equipo refleja la imagen de tu empresa.
     slug: "novedades-en-el-mercado-de-uniformes-para-el-2025-tendencias-que-no-puedes-perderte",
     title: "Novedades en el Mercado de Uniformes para el 2025: Tendencias que No Puedes Perderte",
     excerpt: "El 2025 trae consigo una serie de innovaciones y tendencias en el mercado de los uniformes empresariales. A medida que las empresas buscan proyectar una imagen…",
-    canonicalPath: "/novedades-en-el-mercado-de-uniformes-para-el-2025-tendencias-que-no-puedes-perderte",
+    canonicalPath: "/blog/novedades-en-el-mercado-de-uniformes-para-el-2025-tendencias-que-no-puedes-perderte",
     content: `
 El 2025 trae consigo una serie de innovaciones y tendencias en el mercado de los uniformes empresariales. A medida que las empresas buscan proyectar una imagen más moderna y funcional, la industria de los uniformes está respondiendo con nuevas propuestas que combinan tecnología, sostenibilidad y personalización. Si estás a cargo de la compra de uniformes para tu equipo, te presentamos las principales tendencias que dominarán este sector en el próximo año.
 
@@ -1668,7 +1668,7 @@ Mantente al tanto de estas tendencias para asegurar que tu empresa esté a la va
     slug: "uniformes-a-medida-o-por-tallas-descubre-la-opcion-mas-practica-y-conveniente",
     title: "Uniformes a Medida o por Tallas: Descubre la Opción más Práctica y Conveniente",
     excerpt: "Cuando se trata de uniformar a tu equipo, una de las decisiones más importantes es elegir entre uniformes por tallas o uniformes a medida. Aunque ambos enfoques…",
-    canonicalPath: "/uniformes-a-medida-o-por-tallas-descubre-la-opcion-mas-practica-y-conveniente",
+    canonicalPath: "/blog/uniformes-a-medida-o-por-tallas-descubre-la-opcion-mas-practica-y-conveniente",
     content: `
 Cuando se trata de uniformar a tu equipo, una de las decisiones más importantes es elegir entre uniformes por tallas o [uniformes a medida](/el-problema-de-las-tallas). Aunque ambos enfoques pueden cumplir con el objetivo de unificar la imagen corporativa, es importante comprender cuál opción es más adecuada para las necesidades de tu empresa.
 
@@ -1725,7 +1725,7 @@ Al optar por uniformes por tallas, no solo estarás asegurando que todos tus emp
     slug: "mujeres-que-tejen-el-mundo-con-su-fuerza-y-pasion",
     title: "Mujeres que Tejen el Mundo con su Fuerza y Pasión",
     excerpt: "El 8 de marzo celebramos el Día Internacional de la Mujer, una fecha clave para honrar el esfuerzo, la resiliencia y la inmensa contribución de las mujeres en…",
-    canonicalPath: "/mujeres-que-tejen-el-mundo-con-su-fuerza-y-pasion",
+    canonicalPath: "/blog/mujeres-que-tejen-el-mundo-con-su-fuerza-y-pasion",
     content: `
 El 8 de marzo celebramos el Día Internacional de la Mujer, una fecha clave para honrar el esfuerzo, la resiliencia y la inmensa contribución de las mujeres en todos los ámbitos laborales. Ellas tejen sueños, lideran cambios y dejan huellas imborrables en cada paso que dan. En el mundo empresarial, la vestimenta no es solo un uniforme, sino un [símbolo de identidad](/dime-que-uniforme-usas-y-te-dire-cuanto-te-quieren), seguridad y orgullo, acompañando a las mujeres en su incansable camino hacia el éxito.
 
@@ -1772,7 +1772,7 @@ Porque cada mujer es inspiración, cada historia es un legado y cada uniforme es
     slug: "como-definir-un-proyecto-de-uniformes-corporativos",
     title: "¿Cómo definir correctamente un proyecto de uniformes corporativos?",
     excerpt: "Cuando una empresa decide renovar los uniformes de su personal, lo más habitual es solicitar cotizaciones a varios proveedores y compararlas por precio, plazo de…",
-    canonicalPath: "/como-definir-un-proyecto-de-uniformes-corporativos",
+    canonicalPath: "/blog/como-definir-un-proyecto-de-uniformes-corporativos",
     content: `
 Cuando una empresa decide renovar los uniformes de su personal, lo más habitual es solicitar cotizaciones a varios proveedores y compararlas por precio, plazo de entrega o tipo de tela.
 
@@ -1877,7 +1877,7 @@ En el siguiente artículo abordaremos uno de los problemas más frecuentes en la
     slug: "por-que-las-empresas-tienen-problemas-con-las-tallas",
     title: "¿Por qué las empresas siguen teniendo problemas con las tallas?",
     excerpt: "Cuando una empresa inicia un proyecto de uniformes, uno de los mayores temores es que, al momento de la entrega, aparezcan cambios de talla, reposiciones o…",
-    canonicalPath: "/por-que-las-empresas-tienen-problemas-con-las-tallas",
+    canonicalPath: "/blog/por-que-las-empresas-tienen-problemas-con-las-tallas",
     content: `
 Cuando una empresa inicia un proyecto de uniformes, uno de los mayores temores es que, al momento de la entrega, aparezcan cambios de talla, reposiciones o colaboradores que simplemente no pueden usar la prenda que recibieron.
 
@@ -2000,7 +2000,7 @@ En el siguiente capítulo de esta guía responderemos otra pregunta frecuente:
     slug: "de-que-depende-el-tiempo-de-entrega-de-uniformes",
     title: "¿De qué depende el tiempo de entrega de un proyecto de uniformes?",
     excerpt: "Cuando una empresa solicita una cotización de uniformes, una de las primeras preguntas suele ser: ¿En cuánto tiempo pueden entregarlos?",
-    canonicalPath: "/de-que-depende-el-tiempo-de-entrega-de-uniformes",
+    canonicalPath: "/blog/de-que-depende-el-tiempo-de-entrega-de-uniformes",
     content: `
 Cuando una empresa solicita una cotización de uniformes, una de las primeras preguntas suele ser:
 
@@ -2239,7 +2239,7 @@ Antes de evaluar un plazo de entrega, conviene tener bien resueltas las etapas a
     slug: "dia-mundial-del-algodon-2026",
     title: "Día Mundial del Algodón 2026: una fibra que sigue siendo estratégica para la industria textil",
     excerpt: "Cada 7 de octubre se celebra el Día Mundial del Algodón, una fecha que busca reconocer la importancia económica y social de una fibra que ha acompañado a la…",
-    canonicalPath: "/dia-mundial-del-algodon-2026",
+    canonicalPath: "/blog/dia-mundial-del-algodon-2026",
     content: `
 Cada 7 de octubre se celebra el Día Mundial del Algodón, una fecha que busca reconocer la importancia económica y social de una fibra que ha acompañado a la humanidad durante miles de años y que continúa siendo fundamental para la industria textil.
 
@@ -2358,7 +2358,7 @@ Y precisamente por eso, el algodón continúa siendo relevante para comprender e
     slug: "el-fenomeno-del-nino-y-su-impacto-en-la-industria-textil",
     title: "El Niño 2026-2027: ¿cómo puede afectar a la industria textil peruana?",
     excerpt: "El Fenómeno de El Niño suele asociarse inmediatamente con lluvias, inundaciones y huaicos. Para la industria textil, sin embargo, sus efectos pueden ser mucho…",
-    canonicalPath: "/el-fenomeno-del-nino-y-su-impacto-en-la-industria-textil",
+    canonicalPath: "/blog/el-fenomeno-del-nino-y-su-impacto-en-la-industria-textil",
     content: `
 El Fenómeno de El Niño suele asociarse inmediatamente con lluvias, inundaciones y huaicos.
 
@@ -2605,7 +2605,7 @@ Cuando observamos toda esa cadena, resulta más sencillo comprender por qué un 
     slug: "sector-textil-peruano-emergencia-productividad-2026",
     title: "Sector textil peruano en emergencia: el reto de producir mejor en 2026",
     excerpt: "El sector textil y confecciones peruano atraviesa nuevamente un momento complejo. En octubre de 2026, el Gobierno declaró en emergencia al sector por 120 días…",
-    canonicalPath: "/sector-textil-peruano-emergencia-productividad-2026",
+    canonicalPath: "/blog/sector-textil-peruano-emergencia-productividad-2026",
     content: `
 El sector textil y confecciones peruano atraviesa nuevamente un momento complejo.
 
@@ -2710,7 +2710,7 @@ Necesita **producir mejor y comprar mejor**.
     slug: "que-significa-algodon-24-1-30-1",
     title: "¿Qué significa algodón 24/1 o 30/1? Por qué el número mayor indica un hilo más fino",
     excerpt: "Qué significan los títulos 20/1, 24/1 y 30/1 del algodón y cómo comparar telas de una misma construcción para elegir polos corporativos.",
-    canonicalPath: "/que-significa-algodon-24-1-30-1",
+    canonicalPath: "/blog/que-significa-algodon-24-1-30-1",
     editorialNumber: 54,
     publishedAt: "2026-11-23",
     content: `
@@ -2785,7 +2785,7 @@ Entenderla permite interpretar mejor las especificaciones textiles y tomar decis
     slug: "por-que-encogen-las-telas",
     title: "¿Por qué encogen las telas? Del corte al primer lavado",
     excerpt: "Por qué encogen las telas, cómo evaluar tolerancias y por qué importan el reposo antes del corte y las instrucciones de cuidado de los uniformes.",
-    canonicalPath: "/por-que-encogen-las-telas",
+    canonicalPath: "/blog/por-que-encogen-las-telas",
     editorialNumber: 55,
     publishedAt: "2026-11-23",
     content: `
@@ -2920,7 +2920,7 @@ Para una empresa, esto puede significar polos que quedan cortos, camisas demasia
     slug: "por-que-destinen-los-uniformes",
     title: "¿Por qué los uniformes pierden su color? El problema de las telas que destiñen",
     excerpt: "¿Por qué un uniforme pierde su color después del lavado? Conoce la solidez del color, las diferencias entre lotes de tela y cómo evitar problemas en futuras reposiciones.",
-    canonicalPath: "/por-que-destinen-los-uniformes",
+    canonicalPath: "/blog/por-que-destinen-los-uniformes",
     editorialNumber: 56,
     publishedAt: "2026-11-23",
     content: `
@@ -3039,7 +3039,7 @@ La resistencia del color y las diferencias de tonalidad entre lotes son aspectos
     slug: "ubicacion-cintas-reflectivas-uniformes",
     title: "¿Dónde colocar las cintas reflectivas según el trabajo? Guía para compradores de uniformes industriales",
     excerpt: "Criterios para comprar uniformes de alta visibilidad: ISO 20471, tipos ANSI/ISEA 107, superficies mínimas y distribución de cintas retrorreflectivas.",
-    canonicalPath: "/ubicacion-cintas-reflectivas-uniformes",
+    canonicalPath: "/blog/ubicacion-cintas-reflectivas-uniformes",
     editorialNumber: 57,
     publishedAt: "2026-11-23",
     content: `
