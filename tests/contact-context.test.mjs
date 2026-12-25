@@ -12,16 +12,17 @@ const root = path.resolve(__dirname, '..')
 const plain = value => JSON.parse(JSON.stringify(value))
 
 // Execute the real TS modules with isolated transport doubles; never send email or CAPTCHA requests.
-function fixture({ resendError = null, resendException = null } = {}) {
+function fixture({ resendError = null, resendException = null, siteverify } = {}) {
   const sent = [], verified = [], logged = [], cache = new Map()
   let captchaSuccess = true
   const context = vm.createContext({
-    console: { ...console, error: (...args) => logged.push(args) }, Request, Response, URLSearchParams,
+    console: { ...console, error: (...args) => logged.push(args) }, Request, Response, AbortSignal, URLSearchParams,
     process: { env: { RESEND_API_KEY: 're_local_test', TURNSTILE_SECRET_KEY: 'local_test' } },
     fetch: async (url, options) => {
       assert.equal(url, 'https://challenges.cloudflare.com/turnstile/v0/siteverify')
       verified.push(options)
-      return Response.json({ success: captchaSuccess })
+      if (siteverify) return siteverify()
+      return Response.json({ success: captchaSuccess, "error-codes": captchaSuccess ? [] : ["invalid-input-response"] })
     },
   })
   function load(file) {
@@ -202,6 +203,25 @@ const validPrivacyRequest = {
   turnstileToken: 'local-token',
 }
 
+test('both APIs distinguish consumed tokens from unavailable verification and redact provider details', async () => {
+  for (const privacy of [false, true]) {
+    for (const [siteverify, status] of [
+      [() => Response.json({ success: false, 'error-codes': ['timeout-or-duplicate'] }), 400],
+      [() => Response.json({ success: false, 'error-codes': ['internal-error', 'private-detail'] }), 503],
+      [() => Response.json({ success: true }, { status: 502 }), 503],
+      [() => { throw new Error('private-detail') }, 503],
+    ]) {
+      const f = fixture({ siteverify })
+      const response = privacy ? await f.privacyPOST(request(validPrivacyRequest)) : await f.POST(request(valid))
+      assert.equal(response.status, status)
+      assert.equal(f.sent.length, 0)
+      assert(f.verified[0].signal instanceof AbortSignal)
+      assert(f.logged.length)
+      assert.doesNotMatch(JSON.stringify(f.logged), /private-detail|local-token|local_test/)
+    }
+  }
+})
+
 test('privacy API confirms success after the simulated provider accepts the ARCO request', async () => {
   const f = fixture()
   const response = await f.privacyPOST(request(validPrivacyRequest, 'privacy-request'))
@@ -229,7 +249,10 @@ for (const [scenario, options] of [
 
 // Run the real component's submit handler and rerender its message using isolated
 // hook/DOM doubles. Neither the provider, CAPTCHA nor analytics can access a network.
-function formFixture(api, respond) {
+function formFixture(api, respond, { privacy = false } = {}) {
+  const endpoint = privacy ? 'privacy-request' : 'contact'
+  const component = privacy ? 'PrivacyRequestForm' : 'ContactForm'
+  const fields = privacy ? validPrivacyRequest : valid
   const state = ['local-token', false, '', false], resets = { form: 0, captcha: 0 }, requests = []
   let stateIndex = 0, refIndex = 0
   const refs = [
@@ -237,15 +260,15 @@ function formFixture(api, respond) {
     { current: {} },
     { current: 'local-widget' },
   ]
-  const window = { location: { pathname: '/contacto', search: '?source_path=/uniformes/camisas' }, dataLayer: [], turnstile: { reset: () => { resets.captcha++ } } }
+  const window = { location: { pathname: '/contacto', search: '?source_path=/uniformes/camisas' }, dataLayer: [], turnstile: { reset: widgetId => { assert.equal(widgetId, 'local-widget'); resets.captcha++ } } }
   const context = vm.createContext({
     window, URLSearchParams, process: { env: {} },
-    FormData: class { get(name) { return valid[name] } },
+    FormData: class { get(name) { return fields[name] } },
     fetch: async (url, options) => {
-      assert.equal(url, '/api/contact')
+      assert.equal(url, '/api/' + endpoint)
       assert.equal(options.method, 'POST')
       requests.push(JSON.parse(options.body))
-      return respond ? respond() : api.POST(request(requests.at(-1)))
+      return respond ? respond() : (privacy ? api.privacyPOST : api.POST)(request(requests.at(-1), endpoint))
     },
   })
   const jsx = (type, props) => ({ type, props })
@@ -258,12 +281,12 @@ function formFixture(api, respond) {
       },
     }
     if (name === 'react/jsx-runtime') return { jsx, jsxs: jsx, Fragment: 'fragment' }
-    if (name === 'next/script') return { default: 'script' }
+    if (name === './TurnstileScript') return { default: 'script' }
     if (name === '@/lib/contact-context') return api.helpers
     if (name.endsWith('.css')) return { default: {} }
     throw new Error('Unexpected component dependency: ' + name)
   }
-  const mod = { exports: {} }, file = path.join(root, 'components/ContactForm.tsx')
+  const mod = { exports: {} }, file = path.join(root, 'components', component + '.tsx')
   const source = ts.transpileModule(fs.readFileSync(file, 'utf8'), { compilerOptions: { module: ts.ModuleKind.CommonJS, target: ts.ScriptTarget.ES2022, jsx: ts.JsxEmit.ReactJSX } }).outputText
   vm.runInContext(`(function(require,module,exports){${source}\n})`, context, { filename: file })(localRequire, mod, mod.exports)
   const render = () => { stateIndex = 0; refIndex = 0; return mod.exports.default({}) }
@@ -296,7 +319,8 @@ test('frontend preserves entered fields and records no conversion for Resend err
     assert.equal(form.state[3], false)
     assert.equal(form.message().props.className, 'text-sm text-red-700')
     assert.equal(form.message().props.children, 'No se pudo enviar la solicitud. Inténtalo nuevamente.')
-    assert.deepEqual(form.resets, { form: 0, captcha: 0 })
+    assert.deepEqual(form.resets, { form: 0, captcha: 1 })
+    assert.equal(form.state[0], "")
     assert.equal(form.window.dataLayer.length, 0)
   }
 })
@@ -304,19 +328,49 @@ test('frontend preserves entered fields and records no conversion for Resend err
 test('frontend requires explicit API success and never converts malformed responses or network failures', async () => {
   for (const respond of [
     () => Response.json({}),
+    () => Response.json(null),
     () => Response.json({ success: false }),
     () => Response.json({ success: 'true' }),
     () => new Response('Invalid JSON', { status: 200 }),
     () => Response.json({ success: true }, { status: 500 }),
     () => { throw new Error('Simulated connection failure') },
   ]) {
-    const f = fixture(), form = formFixture(f, respond)
+    for (const privacy of [false, true]) {
+      const f = fixture(), form = formFixture(f, respond, { privacy })
+      await form.submit()
+      assert.equal(form.state[1], false)
+      assert.equal(form.state[3], false)
+      assert.equal(form.message().props.className, 'text-sm text-red-700')
+      assert.deepEqual(form.resets, { form: 0, captcha: 1 })
+      assert.equal(form.state[0], '')
+      assert.equal(form.window.dataLayer.length, 0)
+      assert.equal(f.sent.length, 0)
+    }
+  }
+})
+
+
+test('both forms preserve fields after failure and submit again only with a fresh Turnstile token', async () => {
+  for (const privacy of [false, true]) {
+    let attempts = 0
+    const form = formFixture(fixture(), () => {
+      attempts++
+      return attempts === 1
+        ? Response.json({ error: 'Inténtalo nuevamente.' }, { status: 500 })
+        : Response.json({ success: true, message: 'Solicitud confirmada.' })
+    }, { privacy })
+
     await form.submit()
-    assert.equal(form.state[1], false)
-    assert.equal(form.state[3], false)
-    assert.equal(form.message().props.className, 'text-sm text-red-700')
-    assert.deepEqual(form.resets, { form: 0, captcha: 0 })
-    assert.equal(form.window.dataLayer.length, 0)
-    assert.equal(f.sent.length, 0)
+    await form.submit()
+    assert.deepEqual(form.resets, { form: 0, captcha: 1 })
+    assert.deepEqual(form.requests.map(payload => payload.turnstileToken), ['local-token'])
+
+    form.state[0] = 'fresh-token'
+    await form.submit()
+    assert.equal(form.state[3], true)
+    assert.deepEqual(form.resets, { form: 1, captcha: 2 })
+    assert.equal(form.requests[1].turnstileToken, 'fresh-token')
+    assert.equal(form.requests[1].name, form.requests[0].name)
+    if (privacy) assert.equal(form.requests[1].requestType, validPrivacyRequest.requestType)
   }
 })

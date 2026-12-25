@@ -1,4 +1,9 @@
+import type { Metadata } from "next"
 import Link from "next/link"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://cottoncountry.com.pe/privacidad" },
+}
 
 export default function PoliticaPrivacidad() {
   return (

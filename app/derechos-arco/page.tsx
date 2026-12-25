@@ -1,4 +1,9 @@
+import type { Metadata } from "next"
 import PrivacyRequestForm from "@/components/PrivacyRequestForm"
+
+export const metadata: Metadata = {
+  alternates: { canonical: "https://cottoncountry.com.pe/derechos-arco" },
+}
 
 export default function DerechosARCO() {
   return (

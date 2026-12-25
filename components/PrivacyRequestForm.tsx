@@ -1,6 +1,6 @@
 "use client"
 
-import Script from "next/script"
+import TurnstileScript from "./TurnstileScript"
 import { useRef, useState } from "react"
 
 declare global {
@@ -96,7 +96,7 @@ export default function PrivacyRequestForm() {
         body: JSON.stringify(payload),
       })
 
-      let data: { error?: string; message?: string } = {}
+      let data: { success?: boolean; error?: string; message?: string } | null = {}
 
       try {
         data = await response.json()
@@ -104,15 +104,13 @@ export default function PrivacyRequestForm() {
         data = {}
       }
 
-      if (!response.ok) {
+      if (!response.ok || data?.success !== true) {
         setIsSuccess(false)
-        setFormMessage(data.error ?? "No se pudo enviar la solicitud.")
+        setFormMessage(data?.error ?? "No se pudo enviar la solicitud.")
         return
       }
 
       formRef.current?.reset()
-      setTurnstileToken("")
-      window.turnstile?.reset(widgetIdRef.current ?? undefined)
 
       setIsSuccess(true)
       setFormMessage(
@@ -122,18 +120,16 @@ export default function PrivacyRequestForm() {
       setIsSuccess(false)
       setFormMessage("No se pudo enviar la solicitud. Inténtalo nuevamente.")
     } finally {
+      setTurnstileToken("")
       setIsSubmitting(false)
+      if (widgetIdRef.current !== null) {
+        window.turnstile?.reset(widgetIdRef.current)
+      }
     }
   }
 
   return (
     <>
-      <Script
-        src="https://challenges.cloudflare.com/turnstile/v0/api.js"
-        strategy="afterInteractive"
-        onReady={renderTurnstile}
-      />
-
       <form
         ref={formRef}
         onSubmit={handleSubmit}
@@ -230,17 +226,20 @@ export default function PrivacyRequestForm() {
         </div>
 
         <div>
+          <TurnstileScript onReady={renderTurnstile} />
           <div ref={turnstileRef} />
         </div>
 
         {formMessage && (
-          <p
-            className={
-              isSuccess ? "text-sm text-green-700" : "text-sm text-red-700"
-            }
-          >
-            {formMessage}
-          </p>
+          <div data-nosnippet>
+            <p
+              className={
+                isSuccess ? "text-sm text-green-700" : "text-sm text-red-700"
+              }
+            >
+              {formMessage}
+            </p>
+          </div>
         )}
 
         <button

@@ -22,10 +22,11 @@ const nextConfig: NextConfig = {
           source, destination: `/${slug}`, permanent: true,
         }))
       ),
-      ...posts.flatMap(post => [
-        { source: `/blog/${post.slug}`, destination: postPath(post), permanent: true },
-        { source: `/blog/${post.slug}/`, destination: postPath(post), permanent: true },
-      ]),
+      ...posts.flatMap(post => {
+        const destination = postPath(post)
+        const alias = destination.startsWith("/blog/") ? `/${post.slug}` : `/blog/${post.slug}`
+        return [alias, `${alias}/`].map(source => ({ source, destination, permanent: true }))
+      }),
       { source: "/:path+/", destination: "/:path+", permanent: true },
     ]
   },

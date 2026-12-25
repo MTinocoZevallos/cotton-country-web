@@ -3,7 +3,7 @@ import Image from "next/image"
 import Link from "next/link"
 import type { Post } from "@/app/blog/posts"
 import { editorialSerif } from "@/components/home-font"
-import { categoryForPost, categoryPath, getPostImage, postStructuredData, readingMinutes, relatedPosts, serializeStructuredData } from "@/lib/blog"
+import { categoryForPost, categoryPath, getPostImage, postPath, postStructuredData, readingMinutes, relatedPosts, serializeStructuredData } from "@/lib/blog"
 import { publicationLabel } from "@/lib/blog/publication"
 import { supplementaryReading } from "@/lib/blog/reading-links"
 import { posts } from "@/app/blog/posts"
@@ -57,7 +57,7 @@ export default function Article({ post }: { post: Post }) {
       <div className={styles.articleClosing}><Link prefetch={false} href="/blog"><ArrowLeft size={16} aria-hidden="true"/> Volver al blog</Link><Link prefetch={false} href={categoryPath(category)}>Más sobre {category.name.toLowerCase()} <ArrowRight size={16} aria-hidden="true"/></Link></div>
       {supplementaryReading(post.slug).length > 0 && <nav className={styles.articleClosing} aria-label="Lecturas complementarias">{supplementaryReading(post.slug).map(slug => {
         const destination = posts.find(item => item.slug === slug)!
-        return <Link prefetch={false} key={slug} href={`/${slug}`}>{destination.title} <ArrowRight size={16} aria-hidden="true"/></Link>
+        return <Link prefetch={false} key={slug} href={postPath(destination)}>{destination.title} <ArrowRight size={16} aria-hidden="true"/></Link>
       })}</nav>}
       {!approvedInterview && !historicalChat && !approvedNtp && !approvedPeruvianSize && !fullSizeChat && post.slug!=="el-problema-de-las-tallas" && <section className={styles.cta} aria-labelledby="article-contact"><div><p className={styles.eyebrow}>Del conocimiento al proyecto</p><h2 id="article-contact">¿Estás definiendo los uniformes de tu equipo?</h2><p>Reúne las prendas, cantidades y condiciones de uso para conversar sobre tu requerimiento.</p></div><Link prefetch={false} href="/contacto" className={styles.button}>Conversemos <ArrowUpRight size={16} aria-hidden="true"/></Link></section>}
       {!approvedInterview && <section className={styles.section} aria-labelledby="related-title"><div className={styles.sectionHeader}><p className={styles.eyebrow}>Sigue explorando</p><h2 id="related-title">Lecturas relacionadas</h2></div><div className={styles.grid}>{relatedPosts(post).map(item=><BlogCard key={item.slug} post={item}/>)}</div></section>}
