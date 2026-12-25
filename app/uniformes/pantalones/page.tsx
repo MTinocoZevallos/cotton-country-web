@@ -4,15 +4,15 @@ import { contactHref } from "@/lib/contact-context"
 import Image from "next/image"
 import Link from "next/link"
 
-const items = [
-  "pantalon-corte-chino-caballero", "pantalon-corte-chino-dama",
-  "pantalon-corte-jean-caballero", "pantalon-corte-jean-dama",
-].map(slug => garments.find(item => item.slug === slug)!)
+const items = garments.filter(item =>
+  (item.category === "pantalones-dama" || item.category === "pantalones-caballero") &&
+  (item.number === "01" || item.number === "02")
+)
 
 export const metadata = garmentMetadata(
   items[0].category, items[0],
   "Pantalones corporativos | Cotton Country",
-  "Pantalones de corte chino y jean para dama y caballero. Encuentra opciones para equipos administrativos, comerciales y operativos.",
+  "Pantalones de vestir y de drill para dama y caballero. Encuentra opciones para equipos administrativos, comerciales y operativos.",
   "/uniformes/pantalones",
 )
 

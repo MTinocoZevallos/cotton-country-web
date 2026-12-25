@@ -241,28 +241,6 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
       "description": "Confección en drill de corte recto, con bolsillos laterales y posteriores tipo ojal. Una alternativa funcional para equipos que necesitan movilidad y una presentación ordenada durante la jornada.",
       "width": 1312,
       "height": 1199
-    },
-    {
-      "number": "07",
-      "slug": "pantalon-corte-chino-dama",
-      "title": "Pantalón Corte Chino Dama",
-      "image": "/uniformes/pantalon-corte-chino-dama.png",
-      "width": 1024,
-      "height": 1024,
-      "alt": "Pantalón Corte Chino Dama",
-      "application": "Uso corporativo",
-      "description": "Pantalón femenino diseñado para complementar uniformes corporativos de oficina y atención al cliente. Disponible en diversas composiciones textiles para maximizar confort, movilidad y durabilidad."
-    },
-    {
-      "number": "08",
-      "slug": "pantalon-corte-jean-dama",
-      "title": "Pantalón Corte Jean Dama",
-      "image": "/uniformes/pantalon-corte-jean-dama.png",
-      "width": 1024,
-      "height": 1024,
-      "alt": "Pantalón Corte Jean Dama",
-      "application": "Uso casual",
-      "description": "Pantalón de estilo casual diseñado para actividades de campo, ventas y trabajo operativo. Combina comodidad, resistencia y una apariencia profesional adaptable a múltiples sectores."
     }
   ],
   "pantalones-caballero": [
@@ -331,28 +309,6 @@ export const garmentModels: Record<EditorialCategory, readonly GarmentModel[]> =
       "description": "El diseño bicolor azul marino y gris incorpora refuerzos en las rodillas y vivos reflectivos. La pretina elasticada favorece el ajuste, mientras los bolsillos posteriores de parche con tapa complementan una prenda orientada al trabajo operativo.",
       "width": 1536,
       "height": 1024
-    },
-    {
-      "number": "07",
-      "slug": "pantalon-corte-chino-caballero",
-      "title": "Pantalón Corte Chino Caballero",
-      "image": "/uniformes/pantalon-corte-chino-caballero.png",
-      "width": 1024,
-      "height": 1024,
-      "alt": "Pantalón Corte Chino Caballero",
-      "application": "Uso corporativo",
-      "description": "Pantalón corporativo de corte clásico que combina comodidad y presentación profesional. Puede confeccionarse en drill, algodón o tejidos con stretch para adaptarse a diferentes niveles de exigencia operativa."
-    },
-    {
-      "number": "08",
-      "slug": "pantalon-corte-jean-caballero",
-      "title": "Pantalón Corte Jean Caballero",
-      "image": "/uniformes/pantalon-corte-jean-caballero.png",
-      "width": 1024,
-      "height": 1024,
-      "alt": "Pantalón Corte Jean Caballero",
-      "application": "Uso casual",
-      "description": "Opción casual para empresas que requieren una imagen moderna y funcional. Ideal para ventas, operaciones, logística y actividades que demandan movilidad constante."
     }
   ],
   "casacas": [

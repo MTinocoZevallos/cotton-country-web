@@ -48,14 +48,14 @@ function fixture({ resendError = null, resendException = null, siteverify } = {}
 const valid = { name: 'Prueba', phone: '999999999', email: 'test@example.org', ruc: '20123456789', message: 'Prueba local', turnstileToken: 'local-token' }
 const request = (body, endpoint = 'contact') => new Request(`http://localhost/api/${endpoint}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
 
-test('the catalog contains exactly 51 distinct models with semantic URLs', () => {
+test('the catalog contains exactly 47 distinct models with semantic URLs', () => {
   const { data, models } = fixture()
-  const counts = { camisas: 5, blusas: 7, 'pantalones-dama': 8, 'pantalones-caballero': 8, casacas: 7, polos: 4, chalecos: 7, sacos: 3, guardapolvos: 1, scrubs: 1 }
-  assert.equal(data.garments.length, 51)
-  assert.equal(new Set(data.garments.map(item => item.id)).size, 51)
-  assert.equal(new Set(data.garments.map(item => item.image)).size, 51)
+  const counts = { camisas: 5, blusas: 7, 'pantalones-dama': 6, 'pantalones-caballero': 6, casacas: 7, polos: 4, chalecos: 7, sacos: 3, guardapolvos: 1, scrubs: 1 }
+  assert.equal(data.garments.length, 47)
+  assert.equal(new Set(data.garments.map(item => item.id)).size, 47)
+  assert.equal(new Set(data.garments.map(item => item.image)).size, 47)
   const paths = data.garments.map(item => data.modelPath(item.category, item.slug))
-  assert.equal(new Set(paths).size, 51)
+  assert.equal(new Set(paths).size, 47)
   for (const url of paths) {
     assert.match(url, /^\/uniformes\/[a-z-]+\/[a-z0-9]+(-[a-z0-9]+)*$/)
     assert(!data.publishedCases.some(item => data.casePath(item) === url))

@@ -9,7 +9,7 @@ import { brandSocialImage } from "@/lib/social"
 
 export const metadata: Metadata = {
   title: "Uniformes corporativos para empresas | Cotton Country",
-  description: "Explora 51 modelos de camisas, blusas, pantalones, casacas, polos, chalecos, sacos, scrubs y guardapolvos. Define el requerimiento de tu empresa y conoce nuestros proyectos por sector.",
+  description: "Explora 47 modelos de camisas, blusas, pantalones, casacas, polos, chalecos, sacos, scrubs y guardapolvos. Define el requerimiento de tu empresa y conoce nuestros proyectos por sector.",
   alternates: { canonical: "/uniformes" },
   openGraph: {
     title: "Uniformes corporativos para empresas | Cotton Country",

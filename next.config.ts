@@ -16,6 +16,10 @@ const nextConfig: NextConfig = {
         { source: "/sizeset", destination: "https://sizeset.com/", statusCode: 308 },
         { source: "/politica-de-privacidad", destination: "/privacidad", statusCode: 308 },
         { source: "/terminos-y-condiciones", destination: "/terminos", statusCode: 308 },
+        { source: "/uniformes/pantalones-caballero/pantalon-corte-chino-caballero", destination: "/uniformes/pantalones-caballero", statusCode: 308 },
+        { source: "/uniformes/pantalones-caballero/pantalon-corte-jean-caballero", destination: "/uniformes/pantalones-caballero", statusCode: 308 },
+        { source: "/uniformes/pantalones-dama/pantalon-corte-chino-dama", destination: "/uniformes/pantalones-dama", statusCode: 308 },
+        { source: "/uniformes/pantalones-dama/pantalon-corte-jean-dama", destination: "/uniformes/pantalones-dama", statusCode: 308 },
       ].flatMap(rule => [rule.source, `${rule.source}/`].map(source => ({ ...rule, source }))),
       ...Object.entries(documentaryBlogAliases).flatMap(([alias, slug]) =>
         [`/${alias}`, `/${alias}/`, `/blog/${alias}`, `/blog/${alias}/`].map(source => ({

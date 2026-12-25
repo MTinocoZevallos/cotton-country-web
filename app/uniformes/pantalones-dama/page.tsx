@@ -14,7 +14,7 @@ export const metadata: Metadata = {
   alternates: { canonical: "/uniformes/pantalones-dama" },
   openGraph: {
     title: "Pantalones de dama corporativos | Cotton Country",
-    description: "Ocho modelos de pantalones de vestir y de drill para equipos corporativos, con diferentes acabados de confección.",
+    description: "Seis modelos de pantalones de vestir y de drill para equipos corporativos, con diferentes acabados de confección.",
     url: "/uniformes/pantalones-dama",
     siteName: "Cotton Country",
     locale: "es_PE",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
   twitter: {
     card: "summary_large_image",
     title: "Pantalones de dama corporativos | Cotton Country",
-    description: "Ocho modelos de pantalones de vestir y de drill para uniformes corporativos.",
+    description: "Seis modelos de pantalones de vestir y de drill para uniformes corporativos.",
     images: ["/uniformes/pantalones-dama-2027/01_pantalon_vestir_pretina_elasticada.png"],
   },
 }
