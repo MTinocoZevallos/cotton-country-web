@@ -20,6 +20,9 @@ const nextConfig: NextConfig = {
         { source: "/uniformes/pantalones-caballero/pantalon-corte-jean-caballero", destination: "/uniformes/pantalones-caballero", statusCode: 308 },
         { source: "/uniformes/pantalones-dama/pantalon-corte-chino-dama", destination: "/uniformes/pantalones-dama", statusCode: 308 },
         { source: "/uniformes/pantalones-dama/pantalon-corte-jean-dama", destination: "/uniformes/pantalones-dama", statusCode: 308 },
+        { source: "/contactos", destination: "/contacto", statusCode: 308 },
+        { source: "/portada", destination: "/", statusCode: 308 },
+        { source: "/desarrollo-de-producto", destination: "/uniformes", statusCode: 308 },
       ].flatMap(rule => [rule.source, `${rule.source}/`].map(source => ({ ...rule, source }))),
       ...Object.entries(documentaryBlogAliases).flatMap(([alias, slug]) =>
         [`/${alias}`, `/${alias}/`, `/blog/${alias}`, `/blog/${alias}/`].map(source => ({

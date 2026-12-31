@@ -321,10 +321,6 @@ public/uniformes/chalecos-2027/04_chaleco_pano_dama.webp
 public/uniformes/chalecos-2027/05_chaleco_reflectivo_basico.webp
 public/uniformes/chalecos-2027/06_chaleco_impermeable.webp
 public/uniformes/chalecos-2027/07_chaleco_multibolsillos.webp
-public/uniformes/pantalon-corte-chino-caballero.png
-public/uniformes/pantalon-corte-chino-dama.png
-public/uniformes/pantalon-corte-jean-caballero.png
-public/uniformes/pantalon-corte-jean-dama.png
 public/uniformes/pantalones-caballero-2027/01_pantalon_chino_drill.png
 public/uniformes/pantalones-caballero-2027/02_pantalon_drill_jean_cut.png
 public/uniformes/pantalones-caballero-2027/03_pantalon_vestir_lanilla.png
