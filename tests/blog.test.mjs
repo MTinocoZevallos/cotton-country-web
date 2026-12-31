@@ -202,7 +202,9 @@ test('the four remaining migration routes retain their exact redirects and Nosot
       assert(!approvedMigrationSources.has(destination),'No chains between new redirects')
     }
   }
-  assert(!rules.some(r=>/^\/desarrollo-de-producto\/?$/.test(r.source)))
+  for(const source of ['/desarrollo-de-producto','/desarrollo-de-producto/']){
+    assert.deepEqual(rules.find(r=>r.source===source),{source,destination:'/uniformes',statusCode:308})
+  }
   assert(!rules.some(r=>/^\/nosotros\/?$/.test(r.source)))
   assert.equal(load(path.join(root,'app/sitemap.ts')).default().filter(item=>item.url==='https://cottoncountry.com.pe/nosotros').length,1)
 })
